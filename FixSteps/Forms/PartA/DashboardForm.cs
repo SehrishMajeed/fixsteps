@@ -107,8 +107,12 @@ namespace FixSteps.Forms.PartA
                 _grid.DataSource = recent.Count == 0 ? repairs.Clone() : recent.CopyToDataTable();
                 foreach (DataGridViewColumn column in _grid.Columns)
                     column.Visible = Array.IndexOf(new[] { "JobNo", "Customer", "Device", "Status", "ExpectedDate" }, column.Name) >= 0;
+                if (_grid.Columns["JobNo"] != null) _grid.Columns["JobNo"].HeaderText = "Job #";
                 if (_grid.Columns["ExpectedDate"] != null)
+                {
+                    _grid.Columns["ExpectedDate"].HeaderText = "Expected Date";
                     _grid.Columns["ExpectedDate"].DefaultCellStyle.Format = "dd-MMM-yyyy";
+                }
 
                 _empty.Visible = repairs.Rows.Count == 0;
                 if (_empty.Visible) _empty.BringToFront();

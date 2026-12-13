@@ -100,6 +100,7 @@ namespace FixSteps.Forms.PartA
                 var rows = _service.Search(_search.Text);
                 _grid.DataSource = rows;
                 if (_grid.Columns["CustomerID"] != null) _grid.Columns["CustomerID"].Visible = false;
+                if (_grid.Columns["FullName"] != null) _grid.Columns["FullName"].HeaderText = "Full Name";
                 _empty.Visible = rows.Count == 0;
                 if (_empty.Visible) _empty.BringToFront();
                 UpdateActionState();

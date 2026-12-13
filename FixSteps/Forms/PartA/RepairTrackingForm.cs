@@ -146,8 +146,12 @@ namespace FixSteps.Forms.PartA
                 _grid.DataSource = table;
                 foreach (DataGridViewColumn column in _grid.Columns)
                     column.Visible = Array.IndexOf(new[] { "JobNo", "Customer", "Device", "Status", "ExpectedDate", "Technician" }, column.Name) >= 0;
+                if (_grid.Columns["JobNo"] != null) _grid.Columns["JobNo"].HeaderText = "Job #";
                 if (_grid.Columns["ExpectedDate"] != null)
+                {
+                    _grid.Columns["ExpectedDate"].HeaderText = "Expected Date";
                     _grid.Columns["ExpectedDate"].DefaultCellStyle.Format = "dd-MMM-yyyy";
+                }
 
                 _empty.Visible = table.Rows.Count == 0;
                 if (_empty.Visible) _empty.BringToFront();
