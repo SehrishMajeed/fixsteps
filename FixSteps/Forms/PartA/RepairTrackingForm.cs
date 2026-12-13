@@ -168,7 +168,7 @@ namespace FixSteps.Forms.PartA
             {
                 if (_grid.CurrentRow == null) throw new ValidationException("JobID", "Select a repair first.");
                 int id = (int)((DataRowView)_grid.CurrentRow.DataBoundItem)["JobID"];
-                using (var dialog = new RepairDetailsForm(_service, id))
+                using (var dialog = new RepairDetailsForm(_user, _service, id))
                     dialog.ShowDialog(this);
                 LoadRecords();
             });
@@ -177,6 +177,7 @@ namespace FixSteps.Forms.PartA
 
     public sealed class RepairDetailsForm : BaseForm
     {
+        private readonly UserSession _user;
         private readonly RepairService _service;
         private readonly int _id;
         private DataRow _job;
@@ -189,8 +190,9 @@ namespace FixSteps.Forms.PartA
         private readonly ComboBox _next = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 170, AccessibleName = "Next repair status" };
         private readonly TextBox _remarks = new TextBox { Width = 300, MaxLength = 200, BorderStyle = BorderStyle.FixedSingle, AccessibleName = "Status change remarks" };
 
-        public RepairDetailsForm(RepairService service, int id)
+        public RepairDetailsForm(UserSession user, RepairService service, int id)
         {
+            _user = user;
             _service = service;
             _id = id;
             Text = "Repair details";
@@ -202,8 +204,12 @@ namespace FixSteps.Forms.PartA
             var toolStrip = new ToolStrip { GripStyle = ToolStripGripStyle.Hidden, BackColor = Theme.Surface, Padding = new Padding(Theme.SpaceXL, 4, Theme.SpaceXL, 4) };
             toolStrip.Items.Add(new ToolStripButton("Refresh", null, (s, e) => Run(LoadDetails)));
             toolStrip.Items.Add(new ToolStripSeparator());
-            toolStrip.Items.Add(new ToolStripButton("Generate bill (Part B)", null, (s, e) =>
-                MessageBox.Show(this, "Billing is pending Part B implementation. This repair remains tracked here.", "Part B pending", MessageBoxButtons.OK, MessageBoxIcon.Information)));
+            toolStrip.Items.Add(new ToolStripButton("Generate bill", null, (s, e) => Run(() =>
+            {
+                using (var dlg = new FixSteps.Forms.PartB.SalesBillingForm(_user, _id))
+                    dlg.ShowDialog(this);
+                LoadDetails();
+            })));
 
             var statusBar = new FlowLayoutPanel
             {

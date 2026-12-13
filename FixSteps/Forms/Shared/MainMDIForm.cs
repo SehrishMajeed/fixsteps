@@ -7,6 +7,7 @@ using System.Linq;
 using System.Windows.Forms;
 using FixSteps.BLL;
 using FixSteps.Forms.PartA;
+using FixSteps.Forms.PartB;
 using FixSteps.Helpers;
 using FixSteps.Models;
 
@@ -101,7 +102,7 @@ namespace FixSteps.Forms.Shared
 
             var partBHeader = new Label
             {
-                Text = "PART B · PENDING",
+                Text = "INVENTORY & BILLING",
                 Width = 196,
                 Height = 36,
                 Padding = new Padding(8, 16, 0, 0),
@@ -110,16 +111,9 @@ namespace FixSteps.Forms.Shared
             };
             navList.Controls.Add(partBHeader);
 
-            foreach (var item in new[]
-            {
-                Tuple.Create("Inventory", NavIcon.Inventory),
-                Tuple.Create("Sales & billing", NavIcon.Billing),
-                Tuple.Create("Reports", NavIcon.Reports)
-            })
-            {
-                var title = item.Item1;
-                AddNav(navList, title, item.Item2, () => Pending(title), true);
-            }
+            _navItems[typeof(InventoryForm)] = AddNav(navList, "Inventory", NavIcon.Inventory, () => Open(() => new InventoryForm(_user)));
+            _navItems[typeof(SalesBillingForm)] = AddNav(navList, "Sales & billing", NavIcon.Billing, () => Open(() => new SalesBillingForm(_user)));
+            _navItems[typeof(ReportsForm)] = AddNav(navList, "Reports", NavIcon.Reports, () => Open(() => new ReportsForm(_user)));
 
             var userCard = new Panel
             {

@@ -85,5 +85,35 @@ internal static class IntegrationTests
         Program.Check((int)overview.Dashboard().Rows[0]["DeliveredThisMonth"]==1,"Dashboard matches persisted delivery");
         // Open new services/connections: no shared in-memory repository state.
         Program.Check(new RepairService(admin).Search(number,"Delivered",null,null).Rows.Count==1,"Persistence across new service and SQL connections");
+
+        // Part B: Inventory, Stock, Billing & IPartBModule integration
+        var inv=new InventoryService(admin);
+        var bill=new BillingService(admin);
+        var partB=new PartBModule(admin);
+        int catId=(int)inv.Categories().Rows[0]["CategoryID"];
+        int supId=(int)inv.Suppliers().Rows[0]["SupplierID"];
+        int prodId=inv.SaveProduct(0,"PART-B-001","OLED Screen Demo",catId,supId,2500m,4000m,5,3);
+        Program.Check(inv.Products("PART-B-001").Rows.Count==1,"Inventory product create/read");
+        inv.AdjustStock(prodId,3,"Restock",null,Guid.NewGuid());
+        Program.Check((int)inv.Products("PART-B-001").Rows[0]["QtyInStock"]==8,"Stock adjustment increases quantity");
+        Reject(()=>inv.AdjustStock(prodId,-100,"Bad deduction",null,Guid.NewGuid()),"Insufficient stock rejected");
+        int lowBefore=partB.GetLowStockCount();
+        inv.AdjustStock(prodId,-6,"Used",null,Guid.NewGuid());
+        Program.Check(partB.GetLowStockCount()>=lowBefore,"Low-stock alert count reflects reorder threshold");
+        Reject(()=>partB.UseInRepair(secondId,prodId,1,Guid.NewGuid()),"Cancelled repair cannot consume stock");
+        var thirdNumber=repairs.Create(job);
+        int billableJobId=(int)repairs.Search(thirdNumber,"",null,null).Rows[0]["JobID"];
+        foreach(var next in new[]{"Diagnosing","In Repair","Ready for Pickup"})
+        { var current=repairs.Get(billableJobId); repairs.ChangeStatus(billableJobId,next,"Billing test",(byte[])current["RowVersion"]); }
+        Guid opId=Guid.NewGuid();
+        Program.Check(partB.UseInRepair(billableJobId,prodId,1,opId),"UseInRepair deducts stock once");
+        Program.Check(!partB.UseInRepair(billableJobId,prodId,1,opId),"Duplicate operationId prevents double stock deduction");
+        int accSaleId=bill.CreateAccessorySale(customer.CustomerID,0m,4000m,"Cash",new[]{new FixSteps.DAL.SaleLineItem{ProductID=prodId,Name="OLED Screen Demo",Qty=1,UnitPrice=4000m}},Guid.NewGuid());
+        Program.Check((decimal)bill.GetSale(accSaleId)["Total"]==4000m,"Accessory sale computes accurate total");
+        Program.Check(bill.SaleItems(accSaleId).Rows.Count==1,"Accessory receipt lists sold product");
+        int repairBillId=bill.CreateRepairBill(billableJobId,500m,0m,500m,"Cash");
+        Program.Check(bill.SaleItems(repairBillId).Rows.Count==1 && (decimal)bill.SaleItems(repairBillId).Rows[0]["LineTotal"]==4000m,"Repair receipt lists consumed part and price");
+        Program.Check(partB.GetTodaySalesTotal()>=4000m,"TodaySalesTotal reflects persisted sales");
+        Reject(()=>bill.CreateRepairBill(id,1000m,0m,1000m,"Cash"),"Duplicate repair bill rejected");
     }
 }

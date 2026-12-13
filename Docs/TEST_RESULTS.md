@@ -1,5 +1,11 @@
 # Validation evidence — 13 December 2026
 
+## Part B checkpoint — 13 December 2026
+- `dotnet build FixSteps.sln -c Release --no-restore`: passed, 0 warnings and 0 errors.
+- `Tests\\Run-Integration.ps1`: 69/69 passed against a newly initialized isolated LocalDB test database. Production database was not reinitialized.
+- Added coverage for accessory and repair receipt line items and rejected stock consumption on a cancelled repair.
+- Part B visual, printing and final submission checks remain pending; this is a code and database integration checkpoint, not release sign-off.
+
 ## Environment
 - Git 2.53.0.windows.2; authenticated account `SehrishMajeed`.
 - .NET SDK 10.0.401 with `Microsoft.NETFramework.ReferenceAssemblies.net48` 1.0.3 targeting `net48` (C# 7.3).
