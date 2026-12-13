@@ -8,7 +8,9 @@
 - [x] Redesign shared WinForms design system (`Theme.cs`, `BaseForm`, `EditDialog`, `MainMDIForm`, `StatCard`, `EmptyStatePanel`, `StatusBadge`, `RepairTimeline`, `SearchTextBox`, symbol-only `fixsteps.ico`).
 - [x] Visual verification at normal and maximized window sizes across Login, Dashboard, Customers, Devices, Repairs, and Notifications.
 - [x] Part B implementation added on `feature/part-b`: inventory, stock transactions, billing, receipt preview, sales reports, and shell integration via `IPartBModule`.
-- [x] Release build: 0 warnings, 0 errors; isolated SQL integration suite: 69/69 passing on 13 December 2026. See `Docs/TEST_RESULTS.md`.
+- [x] Release build: 0 warnings, 0 errors; isolated SQL integration suite: 70/70 passing on 13 December 2026. See `Docs/TEST_RESULTS.md`.
+- [x] Inspect live normal-size Dashboard, Inventory, Sales and Reports; correct observed inventory headings, misleading print action and billed-sales wording. Rebuilt UI still needs recapture.
+- [x] Add requirement evidence matrix, attribution review and viva guide. Original teacher brief and verified teammate contribution details remain unavailable.
 - [ ] Visually verify every Part B screen in the running app at normal and high DPI; capture genuine inventory, checkout, receipt, and report screenshots.
 - [ ] Complete manual customer → repair → payment → delivery, inventory and printing checks with a real printer or PDF print target. Automated coverage does not establish UI or physical printing success.
 - [ ] Review billing edge cases, reporting definitions, and existing database compatibility before release. Do not reinitialize a populated database.

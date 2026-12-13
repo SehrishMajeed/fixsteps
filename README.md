@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/.NET%20Framework-4.8-2563EB?style=flat-square" alt=".NET Framework 4.8" />
   <img src="https://img.shields.io/badge/C%23-7.3-18181B?style=flat-square" alt="C# 7.3" />
   <img src="https://img.shields.io/badge/SQL%20Server-LocalDB-16A34A?style=flat-square" alt="SQL Server LocalDB" />
-  <img src="https://img.shields.io/badge/Tests-57%2F57%20Passed-16A34A?style=flat-square" alt="57/57 Tests Passed" />
+  <img src="https://img.shields.io/badge/Tests-70%2F70%20Passed-16A34A?style=flat-square" alt="70/70 Tests Passed" />
 </p>
 
 ---
@@ -24,7 +24,7 @@
 
 Mobile repair shops often track customer devices, 15-digit IMEIs, repair stages, and handoffs on paper or disconnected spreadsheets. **FixSteps** replaces that friction with a fast, role-aware Windows desktop workspace where counter staff, technicians, and administrators track every device from intake to collection.
 
-## Implemented Features (Part A)
+## Implemented Workflows
 
 - **Role-Based Authentication:** Salted PBKDF2-SHA256 login (`Admin`, `Counter`, `Technician`) with role-gated actions (`Access.Require`).
 - **Live Shop Overview:** Real-time SQL Server KPI cards (`Received today`, `In repair`, `Ready for pickup`, `Delivered this month`, `Low-stock items`) and recent repairs grid.
@@ -33,6 +33,9 @@ Mobile repair shops often track customer devices, 15-digit IMEIs, repair stages,
 - **Repair Intake & Tracking:** Sequential job numbers (`JOB-YYYY-XXXX`), technician assignment, estimate/advance/expected-date validation, `MonthCalendar` + `DateTimePicker` filtering, and optimistic concurrency (`RowVersion`).
 - **Workflow & Audit Trail:** Enforced status state machine (`Received` → `Diagnosing` → `Waiting for Parts` → `In Repair` → `Ready for Pickup` → `Delivered` / `Cancelled` / `Unrepairable`), permanent `RepairStatusLog`, and automated in-app `Notifications` with 30-second polling.
 - **Automated Intake Printing:** Native `PrintDocument` + `PrintPreviewDialog` repair intake slip (`RepairSlip`).
+- **Inventory:** Product records, category filtering, stock adjustment log, repair part consumption, and low-stock signals.
+- **Billing:** Accessory checkout and repair bills with discounts, advances, balance checks, receipt preview and reprinting. Delivery requires a paid repair bill.
+- **Reports:** Date-filtered billed sales, receipt counts, average bill and low-stock summary. The sales total includes unpaid balances; it is not a cash-collected figure.
 
 ## Workflow Previews
 
@@ -54,10 +57,10 @@ FixSteps follows a strict 3-layer architecture (**Forms → BLL → DAL → SQL 
 
 ```mermaid
 flowchart LR
-    UI["WinForms UI<br/>(MainMDIForm, Part A Forms)"] --> BLL["Business Logic Layer<br/>(Auth, Customer, Device, Repair, Overview)"]
+    UI["WinForms UI<br/>(MainMDIForm, Part A and Part B Forms)"] --> BLL["Business Logic Layer<br/>(Auth, Customer, Device, Repair, Inventory, Billing)"]
     BLL --> DAL["Data Access Layer<br/>(Parameterized ADO.NET Repositories)"]
     DAL --> DB[("SQL Server / LocalDB<br/>FixStepsDB")]
-    BLL -. "IPartBModule" .-> PartB["Part B (Pending)<br/>Inventory, Billing & Reports"]
+    BLL -. "IPartBModule" .-> PartB["Part B Integration<br/>Inventory, Billing & Reports"]
 ```
 
 - **Shared Design System (`FixSteps/Helpers/Theme.cs`):** Cohesive Linear/Stripe/Fluent-inspired tokens (`#F8FAFC` background, `#FFFFFF` surface, `#2563EB` primary, `#18181B` text, `#64748B` secondary, `#E4E4E7` border, `Segoe UI` typography, 4–32px spacing scale).
@@ -96,7 +99,7 @@ flowchart LR
 5. **Launch the application:**
    Run `FixSteps/bin/Release/net48/FixSteps.exe`. Demo accounts (`admin`, `technician`, `counter`) use password `FixSteps!Demo26`.
 
-> **Verified Evidence (`Docs/TEST_RESULTS.md`):** Release build succeeded with **0 warnings, 0 errors**; **57 / 57** unit and SQL integration tests passed against `FixStepsTests_20261213211019`.
+> **Verified Evidence (`Docs/TEST_RESULTS.md`):** Release build succeeded with **0 warnings, 0 errors**; **70 / 70** unit and isolated SQL integration checks passed on 13 December 2026. Part B printing and full manual workflow are still awaiting acceptance testing.
 
 ## Project Structure
 
@@ -107,16 +110,13 @@ flowchart LR
 │   ├── BLL/            # Services, Access control, RepairWorkflow, IPartBModule
 │   ├── Controls/       # StatCard, EmptyStatePanel, StatusBadge, RepairTimeline, SearchTextBox
 │   ├── DAL/            # DbHelper + parameterized ADO.NET repositories
-│   ├── Forms/          # Shared (MainMDIForm, LoginForm, BaseForm, EditDialog) & PartA
-│   ├── Helpers/        # Theme, Validator, Passwords, Errors, RepairSlip
+│   ├── Forms/          # Shared shell, PartA and PartB screens
+│   ├── Helpers/        # Theme, Validator, Passwords, Errors, print helpers
 │   ├── Models/         # Entities & UserSession
 │   └── Resources/      # fixsteps.ico
 └── Tests/              # Unit & SQL integration suite (Run-Integration.ps1)
 ```
 
-## Pending Part B (Teammate Scope)
+## Evidence, attribution and limitations
 
-Part B (`feature/part-b`) is intentionally separated for teammate implementation via `IPartBModule` (`FixSteps/BLL/PartBContracts.cs`) and `Docs/PART_B_HANDOFF.md`:
-- Inventory CRUD (`Categories`, `Suppliers`, `Products`, `StockLog`)
-- Stock adjustments & repair parts consumption (`RepairParts`)
-- Low-stock alerts UI, repair billing & POS (`Sales`, `SaleItems`), receipt printing, and sales reports
+The screenshots above are genuine Part A captures. Part B is implemented and database-tested; updated Part B screenshots and print output will be added after live acceptance. See `Docs/REQUIREMENTS_MATRIX.md` for requirement evidence, `THIRD_PARTY_NOTICES.md` for dependency and design attribution, and `TASKS.md` for open release gates. Git commits record repository activity; they do not establish individual contribution percentages or prove that no external assistance was used.

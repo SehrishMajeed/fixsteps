@@ -1,5 +1,11 @@
 # Validation evidence — 13 December 2026
 
+## Product and originality checkpoint — 13 December 2026
+- Current Release build passed with 0 warnings and 0 errors after billing and UI corrections.
+- `Tests/Run-Integration.ps1` passed 70/70 checks on a newly initialized isolated LocalDB database. The added check rejects billing for a cancelled repair.
+- Launched the compiled Release application, signed in, and opened Dashboard, Inventory, Sales & Billing, and Reports at the current normal desktop size. Observed clipped inventory headings and misleading checkout/financial labels; source changes address these, but the rebuilt UI has not yet been recaptured.
+- No Part B printing to PDF, high-DPI inspection, or full manual customer-to-delivery journey has been verified in this checkpoint.
+
 ## Part B checkpoint — 13 December 2026
 - `dotnet build FixSteps.sln -c Release --no-restore`: passed, 0 warnings and 0 errors.
 - `Tests\\Run-Integration.ps1`: 69/69 passed against a newly initialized isolated LocalDB test database. Production database was not reinitialized.
