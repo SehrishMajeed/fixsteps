@@ -220,6 +220,7 @@ namespace FixSteps.Helpers
             var sub = new Label
             {
                 Text = subtitle ?? "",
+                UseMnemonic = false,
                 Dock = DockStyle.Top,
                 Height = 22,
                 Font = BodyFont,
@@ -229,6 +230,7 @@ namespace FixSteps.Helpers
             var heading = new Label
             {
                 Text = title ?? "",
+                UseMnemonic = false,
                 Dock = DockStyle.Top,
                 Height = 30,
                 Font = TitleFont,

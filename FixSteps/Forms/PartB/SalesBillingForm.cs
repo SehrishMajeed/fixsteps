@@ -66,7 +66,6 @@ namespace FixSteps.Forms.PartB
                 addBar.Controls.Add(_productBox);
                 addBar.Controls.Add(_qtyBox);
                 addBar.Controls.Add(Theme.Button("+ Add to cart", AddToCart, ButtonVariant.Primary));
-                addBar.Controls.Add(Theme.Button("Clear", () => { _cart.Clear(); RefreshCart(); }, ButtonVariant.Secondary));
                 leftPanel.Controls.Add(Theme.Card(_cartGrid));
                 leftPanel.Controls.Add(addBar);
             }
@@ -80,6 +79,7 @@ namespace FixSteps.Forms.PartB
             summary.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130));
             summary.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             for (int i = 0; i < 7; i++) summary.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
+            summary.RowStyles[4] = new RowStyle(SizeType.Absolute, 64);
 
             _methodBox.Items.AddRange(new object[] { "Cash", "Card", "Bank Transfer" });
             _methodBox.SelectedIndex = 0;
@@ -107,6 +107,13 @@ namespace FixSteps.Forms.PartB
             var completeBtn = Theme.Button("Save sale & preview receipt", CompleteSale, ButtonVariant.Primary);
             summary.Controls.Add(completeBtn, 0, r);
             summary.SetColumnSpan(completeBtn, 2);
+            if (!jobId.HasValue)
+            {
+                r++;
+                var clearBtn = Theme.Button("Clear cart", () => { _cart.Clear(); RefreshCart(); }, ButtonVariant.Secondary);
+                summary.Controls.Add(clearBtn, 0, r);
+                summary.SetColumnSpan(clearBtn, 2);
+            }
 
             split.Controls.Add(leftPanel, 0, 0);
             split.Controls.Add(Theme.Card(summary), 1, 0);
@@ -175,6 +182,8 @@ namespace FixSteps.Forms.PartB
             _cartGrid.DataSource = null;
             _cartGrid.DataSource = _cart.ToList();
             if (_cartGrid.Columns["ProductID"] != null) _cartGrid.Columns["ProductID"].Visible = false;
+            if (_cartGrid.Columns["UnitPrice"] != null) _cartGrid.Columns["UnitPrice"].HeaderText = "Unit price (Rs.)";
+            if (_cartGrid.Columns["LineTotal"] != null) _cartGrid.Columns["LineTotal"].HeaderText = "Line total (Rs.)";
             UpdateTotals();
         }
 
@@ -184,7 +193,7 @@ namespace FixSteps.Forms.PartB
             decimal tot = Math.Max(0, sub - _discountBox.Value);
             decimal adv = _repairJob != null ? Math.Min((decimal)_repairJob["AdvancePaid"], tot) : 0m;
             decimal bal = Math.Max(0, tot - adv - _paidBox.Value);
-            _totalsLabel.Text = string.Format("Total: Rs. {0:N2}  |  Advance: Rs. {1:N2}  |  Balance: Rs. {2:N2}", tot, adv, bal);
+            _totalsLabel.Text = string.Format("Total: Rs. {0:N2}{3}Advance: Rs. {1:N2}  |  Balance: Rs. {2:N2}", tot, adv, bal, Environment.NewLine);
         }
 
         private void CompleteSale()
@@ -218,6 +227,18 @@ namespace FixSteps.Forms.PartB
                 _salesGrid.DataSource = _billing.SalesList();
                 if (_salesGrid.Columns["SaleID"] != null) _salesGrid.Columns["SaleID"].Visible = false;
                 if (_salesGrid.Columns["SaleDate"] != null) _salesGrid.Columns["SaleDate"].DefaultCellStyle.Format = "dd-MMM-yyyy HH:mm";
+                foreach (var column in new[] { "SubTotal", "Discount", "AdvanceApplied", "AmountPaid" })
+                    if (_salesGrid.Columns[column] != null) _salesGrid.Columns[column].Visible = false;
+                foreach (var column in new[] { "Total", "BalanceDue" })
+                    if (_salesGrid.Columns[column] != null) _salesGrid.Columns[column].DefaultCellStyle.Format = "N2";
+                foreach (var label in new[] {
+                    new { Column = "ReceiptNo", Title = "Receipt #" },
+                    new { Column = "SaleDate", Title = "Date" },
+                    new { Column = "JobNo", Title = "Job #" },
+                    new { Column = "Total", Title = "Total (Rs.)" },
+                    new { Column = "BalanceDue", Title = "Balance (Rs.)" },
+                    new { Column = "PaymentMethod", Title = "Payment method" } })
+                    if (_salesGrid.Columns[label.Column] != null) _salesGrid.Columns[label.Column].HeaderText = label.Title;
             });
         }
 

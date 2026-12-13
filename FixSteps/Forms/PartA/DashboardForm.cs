@@ -120,7 +120,7 @@ namespace FixSteps.Forms.PartA
 
                 Notice.Text = repairs.Rows.Count == 0
                     ? "No repairs yet. Start with Customers → Devices → Repairs."
-                    : "Live SQL Server values · Inventory management and billing are pending Part B.";
+                    : "Live SQL Server values · Open a repair to review its progress or billing.";
             });
         }
     }

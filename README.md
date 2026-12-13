@@ -51,6 +51,14 @@ Mobile repair shops often track customer devices, 15-digit IMEIs, repair stages,
 | :---: |
 | ![Notifications](Docs/screenshots/07_notifications.png) |
 
+| Inventory | Checkout |
+| :---: | :---: |
+| ![Inventory](Docs/screenshots/07_inventory.png) | ![Checkout](Docs/screenshots/08_checkout.png) |
+
+| Reports | Receipt History |
+| :---: | :---: |
+| ![Reports](Docs/screenshots/09_reports.png) | ![Receipt History](Docs/screenshots/11_receipt_history.png) |
+
 ## Architecture & Design System
 
 FixSteps follows a strict 3-layer architecture (**Forms → BLL → DAL → SQL Server**) with no SQL in presentation forms and parameterized ADO.NET (`SqlConnection`, `SqlCommand`, `SqlDataAdapter`, `SqlDataReader`, `DataTable`) throughout.
@@ -119,4 +127,4 @@ flowchart LR
 
 ## Evidence, attribution and limitations
 
-The screenshots above are genuine Part A captures. Part B is implemented and database-tested; updated Part B screenshots and print output will be added after live acceptance. See `Docs/REQUIREMENTS_MATRIX.md` for requirement evidence, `THIRD_PARTY_NOTICES.md` for dependency and design attribution, and `TASKS.md` for open release gates. Git commits record repository activity; they do not establish individual contribution percentages or prove that no external assistance was used.
+The screenshots above are genuine captures from the running Windows application. The Part B captures use fictional records in an isolated SQL test database. Report print preview was viewed, but physical/PDF print output, a full manual customer-to-delivery journey, high-DPI layout, and fresh setup on another Windows machine remain unverified. See `Docs/REQUIREMENTS_MATRIX.md` for requirement evidence, `THIRD_PARTY_NOTICES.md` for dependency and design attribution, and `TASKS.md` for open release gates. Git commits record repository activity; they do not establish individual contribution percentages or prove that no external assistance was used.

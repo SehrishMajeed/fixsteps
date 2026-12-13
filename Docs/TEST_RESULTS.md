@@ -3,8 +3,9 @@
 ## Product and originality checkpoint — 13 December 2026
 - Current Release build passed with 0 warnings and 0 errors after billing and UI corrections.
 - `Tests/Run-Integration.ps1` passed 70/70 checks on a newly initialized isolated LocalDB database. The added check rejects billing for a cancelled repair.
-- Launched the compiled Release application, signed in, and opened Dashboard, Inventory, Sales & Billing, and Reports at the current normal desktop size. Observed clipped inventory headings and misleading checkout/financial labels; source changes address these, but the rebuilt UI has not yet been recaptured.
-- No Part B printing to PDF, high-DPI inspection, or full manual customer-to-delivery journey has been verified in this checkpoint.
+- Final regression after the checkout totals layout correction: Release build passed with 0 warnings/errors and `Tests/Run-Integration.ps1` passed 70/70 on isolated database `FixStepsTests_20261213231155`; production `FixStepsDB` was untouched.
+- Launched the rebuilt Release application against isolated database `FixStepsTests_20261213230557`. Viewed Dashboard, Inventory, Sales & Billing, Receipt History, Reports, and the report print preview at the current desktop size. Confirmed the corrected headings and controls; captured genuine 1950 × 1110 application screenshots under `Docs/screenshots/`.
+- The final checkout totals layout was visually confirmed and recaptured. No Part B printing to PDF, high-DPI inspection, or full manual customer-to-delivery journey has been verified in this checkpoint.
 - The copied Release EXE in the demo folder launched on this Windows machine, accepted the fictional seeded admin login against the existing LocalDB, and opened Dashboard. Fresh database setup and launch on another machine remain unverified.
 
 ## Part B checkpoint — 13 December 2026

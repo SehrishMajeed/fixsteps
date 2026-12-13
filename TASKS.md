@@ -9,13 +9,13 @@
 - [x] Visual verification at normal and maximized window sizes across Login, Dashboard, Customers, Devices, Repairs, and Notifications.
 - [x] Part B implementation added on `feature/part-b`: inventory, stock transactions, billing, receipt preview, sales reports, and shell integration via `IPartBModule`.
 - [x] Release build: 0 warnings, 0 errors; isolated SQL integration suite: 70/70 passing on 13 December 2026. See `Docs/TEST_RESULTS.md`.
-- [x] Inspect live normal-size Dashboard, Inventory, Sales and Reports; correct observed inventory headings, misleading print action and billed-sales wording. Rebuilt UI still needs recapture.
+- [x] Inspect rebuilt Dashboard, Inventory, Sales, Receipt History, Reports and report print preview at current desktop size; correct observed headings, checkout actions and billed-sales wording. Capture genuine Part B screenshots from an isolated SQL database.
 - [x] Add requirement evidence matrix, attribution review and viva guide. Original teacher brief and verified teammate contribution details remain unavailable.
 - [x] Push `feature/part-b` to draft PR #2 (`9b90d52`); copied Release EXE launched, signed in against existing LocalDB, and opened Dashboard. Demo ZIP assembled and file-checked outside the repository.
-- [ ] Visually verify every Part B screen in the running app at normal and high DPI; capture genuine inventory, checkout, receipt, and report screenshots.
+- [ ] Visually verify receipt print preview and all Part B screens at high DPI. The final checkout totals layout and genuine inventory, checkout, receipt-history and report screenshots were verified at current desktop size.
 - [ ] Complete manual customer → repair → payment → delivery, inventory and printing checks with a real printer or PDF print target. Automated coverage does not establish UI or physical printing success.
 - [ ] Review billing edge cases, reporting definitions, and existing database compatibility before release. Do not reinitialize a populated database.
-- [ ] Add genuine Part B screenshots to the existing README. Architecture, setup, contribution limitations, and viva guide are already documented.
+- [x] Add genuine Part B screenshots to the existing README. Architecture, setup, contribution limitations, and viva guide are documented.
 - [ ] Verify fresh database setup and printing; the copied Windows demo launch works against this machine's existing LocalDB, while another Windows computer remains untested.
 - [ ] Obtain verified student names, roll numbers, section, contribution details, and teacher brief if separate. Then generate and inspect the academic PDF and named source ZIP.
 - [ ] Check PR #2 mergeability after GitHub finishes its merge-status check, review and merge only after acceptance gates; tag v1.0.0 only after verification. GitHub UI shows a draft PR with 0 checks and no reviews; its evidence comment was updated to 70/70.

@@ -88,12 +88,21 @@ namespace FixSteps.Forms.PartB
                 .ToList();
 
             _summaryGrid.DataSource = grouped;
+            foreach (var column in new[] { "SubTotal", "Discount", "BilledTotal" })
+                if (_summaryGrid.Columns[column] != null) _summaryGrid.Columns[column].DefaultCellStyle.Format = "N2";
+            foreach (var label in new[] {
+                new { Column = "PaymentMethod", Title = "Payment method" },
+                new { Column = "SubTotal", Title = "Subtotal (Rs.)" },
+                new { Column = "Discount", Title = "Discount (Rs.)" },
+                new { Column = "BilledTotal", Title = "Billed total (Rs.)" } })
+                if (_summaryGrid.Columns[label.Column] != null) _summaryGrid.Columns[label.Column].HeaderText = label.Title;
             Notice.Text = count + " sales in range · Rs. " + revenue.ToString("N2") + " billed total";
         }
 
         private void PrintSummary()
         {
             if (_currentSales == null) return;
+            int lowStock = _inventory.LowStockCount();
             using (var doc = new PrintDocument { DocumentName = "FixSteps Sales Report" })
             {
                 doc.DefaultPageSettings.Margins = new Margins(55, 55, 55, 55);
@@ -103,12 +112,37 @@ namespace FixSteps.Forms.PartB
                     float y = e.MarginBounds.Top;
                     using (var title = new Font("Segoe UI", 20, FontStyle.Bold))
                     using (var body = new Font("Segoe UI", 11))
+                    using (var small = new Font("Segoe UI", 9))
+                    using (var bold = new Font("Segoe UI", 9, FontStyle.Bold))
                     using (var blue = new SolidBrush(Theme.Primary))
                     {
                         g.DrawString("FixSteps — Sales Summary Report", title, blue, e.MarginBounds.Left, y); y += 40;
                         g.DrawString("Range: " + _from.Value.ToString("dd-MMM-yyyy") + " to " + _to.Value.ToString("dd-MMM-yyyy"), body, Brushes.Black, e.MarginBounds.Left, y); y += 30;
-                        decimal rev = _currentSales.AsEnumerable().Sum(r => (decimal)r["Total"]);
-                        g.DrawString("Sales: " + _currentSales.Rows.Count + "   |   Billed Total: Rs. " + rev.ToString("N2") + " (includes unpaid balances)", body, Brushes.Black, e.MarginBounds.Left, y);
+                        var rows = _currentSales.AsEnumerable().ToList();
+                        decimal rev = rows.Sum(r => (decimal)r["Total"]);
+                        g.DrawString("Receipts: " + rows.Count + "   |   Billed total: Rs. " + rev.ToString("N2"), body, Brushes.Black, e.MarginBounds.Left, y); y += 30;
+                        g.DrawString("Billed total includes unpaid balances; payment method is the recorded method.", small, Brushes.DimGray, e.MarginBounds.Left, y); y += 34;
+
+                        float x = e.MarginBounds.Left;
+                        float width = e.MarginBounds.Width;
+                        g.DrawLine(Pens.LightGray, x, y - 8, x + width, y - 8);
+                        g.DrawString("Payment method", bold, Brushes.Black, x, y);
+                        g.DrawString("Receipts", bold, Brushes.Black, x + width * .34f, y);
+                        g.DrawString("Subtotal", bold, Brushes.Black, x + width * .49f, y);
+                        g.DrawString("Discount", bold, Brushes.Black, x + width * .67f, y);
+                        g.DrawString("Billed", bold, Brushes.Black, x + width * .83f, y);
+                        y += 24;
+                        foreach (var group in rows.GroupBy(r => r["PaymentMethod"].ToString()))
+                        {
+                            g.DrawString(group.Key, small, Brushes.Black, x, y);
+                            g.DrawString(group.Count().ToString(), small, Brushes.Black, x + width * .34f, y);
+                            g.DrawString(group.Sum(r => (decimal)r["SubTotal"]).ToString("N2"), small, Brushes.Black, x + width * .49f, y);
+                            g.DrawString(group.Sum(r => (decimal)r["Discount"]).ToString("N2"), small, Brushes.Black, x + width * .67f, y);
+                            g.DrawString(group.Sum(r => (decimal)r["Total"]).ToString("N2"), small, Brushes.Black, x + width * .83f, y);
+                            y += 24;
+                        }
+                        g.DrawLine(Pens.LightGray, x, y, x + width, y); y += 18;
+                        g.DrawString("Low-stock items at report time: " + lowStock, small, Brushes.Black, x, y);
                     }
                 };
                 using (var preview = new PrintPreviewDialog { Document = doc, Width = 960, Height = 740, UseAntiAlias = true })
