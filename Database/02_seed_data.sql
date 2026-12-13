@@ -1,0 +1,25 @@
+USE FixStepsDB;
+GO
+SET XACT_ABORT ON;
+BEGIN TRANSACTION;
+INSERT INTO Users(FullName,Username,PasswordHash,Role) VALUES(N'Demo Administrator',N'admin',N'pbkdf2-sha256$210000$55aDyCJ5TcvySbyI5A1MbA==$iGnwKq2DsiQz5eLrnGAOqVOyi/5gaP4sRxBlevPA+Gc=',N'Admin');
+INSERT INTO Users(FullName,Username,PasswordHash,Role) VALUES(N'Demo Technician',N'technician',N'pbkdf2-sha256$210000$FzNeLpYZSHVTCkjAkpstbw==$RzRkpSF9U6hkuCatGLKlExIoGOVUC1tJkBVCFYEiAMw=',N'Technician');
+INSERT INTO Users(FullName,Username,PasswordHash,Role) VALUES(N'Demo Counter',N'counter',N'pbkdf2-sha256$210000$Y9hNQ6Cgwo7hr1k3Rwn5sg==$c6bjEqc/cbw9ZnfW+fqcT0B3C6X8GT9qvTlwwZvbW2A=',N'Counter');
+INSERT INTO Customers(FullName,Phone,Email,Address) VALUES(N'Amina Demo',N'+923000000001',N'demo1@example.invalid',N'Fictional demo address 1');
+INSERT INTO Customers(FullName,Phone,Email,Address) VALUES(N'Bilal Demo',N'+923000000002',N'demo2@example.invalid',N'Fictional demo address 2');
+INSERT INTO Customers(FullName,Phone,Email,Address) VALUES(N'Hina Demo',N'+923000000003',N'demo3@example.invalid',N'Fictional demo address 3');
+INSERT INTO Customers(FullName,Phone,Email,Address) VALUES(N'Omar Demo',N'+923000000004',N'demo4@example.invalid',N'Fictional demo address 4');
+INSERT INTO Customers(FullName,Phone,Email,Address) VALUES(N'Sara Demo',N'+923000000005',N'demo5@example.invalid',N'Fictional demo address 5');
+INSERT INTO Categories(Name,ItemType) VALUES(N'Screens','SparePart'),(N'Batteries','SparePart'),(N'Chargers','Accessory'),(N'Cases','Accessory');
+INSERT INTO Suppliers(Name,Phone,Address) VALUES(N'Demo Parts Supply',N'+923009999999',N'Fictional supplier address');
+INSERT INTO Products(SKU,Name,CategoryID,SupplierID,CostPrice,SalePrice,QtyInStock,ReorderLevel) VALUES(N'DEMO-001',N'Demo item 1',1,1,100,150,1,3);
+INSERT INTO Products(SKU,Name,CategoryID,SupplierID,CostPrice,SalePrice,QtyInStock,ReorderLevel) VALUES(N'DEMO-002',N'Demo item 2',2,1,200,300,2,3);
+INSERT INTO Products(SKU,Name,CategoryID,SupplierID,CostPrice,SalePrice,QtyInStock,ReorderLevel) VALUES(N'DEMO-003',N'Demo item 3',3,1,300,450,3,3);
+INSERT INTO Products(SKU,Name,CategoryID,SupplierID,CostPrice,SalePrice,QtyInStock,ReorderLevel) VALUES(N'DEMO-004',N'Demo item 4',4,1,400,600,4,3);
+INSERT INTO Products(SKU,Name,CategoryID,SupplierID,CostPrice,SalePrice,QtyInStock,ReorderLevel) VALUES(N'DEMO-005',N'Demo item 5',1,1,500,750,5,3);
+INSERT INTO Products(SKU,Name,CategoryID,SupplierID,CostPrice,SalePrice,QtyInStock,ReorderLevel) VALUES(N'DEMO-006',N'Demo item 6',2,1,600,900,6,3);
+INSERT INTO Products(SKU,Name,CategoryID,SupplierID,CostPrice,SalePrice,QtyInStock,ReorderLevel) VALUES(N'DEMO-007',N'Demo item 7',3,1,700,1050,7,3);
+INSERT INTO Products(SKU,Name,CategoryID,SupplierID,CostPrice,SalePrice,QtyInStock,ReorderLevel) VALUES(N'DEMO-008',N'Demo item 8',4,1,800,1200,8,3);
+INSERT INTO Products(SKU,Name,CategoryID,SupplierID,CostPrice,SalePrice,QtyInStock,ReorderLevel) VALUES(N'DEMO-009',N'Demo item 9',1,1,900,1350,9,3);
+INSERT INTO Products(SKU,Name,CategoryID,SupplierID,CostPrice,SalePrice,QtyInStock,ReorderLevel) VALUES(N'DEMO-010',N'Demo item 10',2,1,1000,1500,10,3);
+COMMIT;

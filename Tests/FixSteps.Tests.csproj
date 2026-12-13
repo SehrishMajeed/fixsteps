@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net48</TargetFramework><LangVersion>7.3</LangVersion></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../FixSteps/FixSteps.csproj" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Configuration" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+    <None Include="../FixSteps/App.config" Link="App.config" />
+  </ItemGroup>
+</Project>

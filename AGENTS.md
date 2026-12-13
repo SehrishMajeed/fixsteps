@@ -1,0 +1,12 @@
+# FixSteps engineering rules
+- C# 7.3, Windows Forms, .NET Framework 4.8, SQL Server, ADO.NET System.Data.SqlClient only.
+- Presentation calls BLL services; BLL calls DAL. No SQL in forms. No ORM.
+- Parameterize user input. Keep connection configuration in App.config. Never commit credentials.
+- Preserve data. Schema initialization must refuse an existing database; migrations are additive and reviewed.
+- Part A owns customers, devices, repairs, history, notifications and shell. Part B owns inventory, billing and reports.
+- Never replace pending Part B modules with fake results. Delivery requires a paid repair bill.
+- Use the specified blue/neutral design tokens, Segoe UI, native controls, Dock/Anchor and accessible labels.
+- Build and run relevant tests before milestone commits. Record actual evidence in Docs/TEST_RESULTS.md.
+- No force pushes, collaborators, security-policy changes or public publication.
+- Prefer a simple modular application over factories, generic frameworks or dependency-injection infrastructure.
+- Keep TASKS.md current when interrupted; do not claim unverified completion.
