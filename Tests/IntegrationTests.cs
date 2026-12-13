@@ -101,6 +101,7 @@ internal static class IntegrationTests
         inv.AdjustStock(prodId,-6,"Used",null,Guid.NewGuid());
         Program.Check(partB.GetLowStockCount()>=lowBefore,"Low-stock alert count reflects reorder threshold");
         Reject(()=>partB.UseInRepair(secondId,prodId,1,Guid.NewGuid()),"Cancelled repair cannot consume stock");
+        Reject(()=>bill.CreateRepairBill(secondId,500m,0m,500m,"Cash"),"Cancelled repair cannot be billed");
         var thirdNumber=repairs.Create(job);
         int billableJobId=(int)repairs.Search(thirdNumber,"",null,null).Rows[0]["JobID"];
         foreach(var next in new[]{"Diagnosing","In Repair","Ready for Pickup"})

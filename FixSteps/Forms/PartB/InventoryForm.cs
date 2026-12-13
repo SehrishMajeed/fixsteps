@@ -141,6 +141,12 @@ namespace FixSteps.Forms.PartB
                     if (_grid.Columns[h] != null) _grid.Columns[h].Visible = false;
                 foreach (var dec in new[] { "CostPrice", "SalePrice" })
                     if (_grid.Columns[dec] != null) _grid.Columns[dec].DefaultCellStyle.Format = "N2";
+                foreach (var label in new[] {
+                    new { Column = "CostPrice", Title = "Cost (Rs.)" },
+                    new { Column = "SalePrice", Title = "Price (Rs.)" },
+                    new { Column = "QtyInStock", Title = "In stock" },
+                    new { Column = "ReorderLevel", Title = "Reorder at" } })
+                    if (_grid.Columns[label.Column] != null) _grid.Columns[label.Column].HeaderText = label.Title;
                 if (_grid.Columns["StockStatus"] != null) _grid.Columns["StockStatus"].HeaderText = "Status";
 
                 _empty.Visible = rows.Rows.Count == 0;

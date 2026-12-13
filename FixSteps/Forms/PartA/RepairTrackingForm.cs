@@ -229,7 +229,7 @@ namespace FixSteps.Forms.PartA
             var historyTab = new TabPage("Status History") { BackColor = Theme.Background, Padding = new Padding(Theme.SpaceMD) };
             historyTab.Controls.Add(Theme.Card(_history));
 
-            var partsTab = new TabPage("Parts & Billing (Part B)") { BackColor = Theme.Background, Padding = new Padding(Theme.SpaceMD) };
+            var partsTab = new TabPage("Parts & Billing") { BackColor = Theme.Background, Padding = new Padding(Theme.SpaceMD) };
             partsTab.Controls.Add(Theme.Card(_parts));
 
             tabs.TabPages.Add(overviewTab);

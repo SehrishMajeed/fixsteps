@@ -191,7 +191,7 @@ namespace FixSteps.DAL
                 {
                     int customerId;
                     decimal advancePaid;
-                    using (var jobCmd = new SqlCommand("SELECT CustomerID, AdvancePaid FROM RepairJobs WHERE JobID=@job", c, tx))
+                    using (var jobCmd = new SqlCommand("SELECT CustomerID, AdvancePaid, Status FROM RepairJobs WHERE JobID=@job", c, tx))
                     {
                         jobCmd.Parameters.AddWithValue("@job", jobId);
                         using (var r = jobCmd.ExecuteReader())
@@ -199,6 +199,8 @@ namespace FixSteps.DAL
                             if (!r.Read()) throw new InvalidOperationException("Repair job not found.");
                             customerId = r.GetInt32(0);
                             advancePaid = r.GetDecimal(1);
+                            if (r.GetString(2) != "Ready for Pickup")
+                                throw new FixSteps.Helpers.ValidationException("JobID", "A repair must be ready for pickup before billing.");
                         }
                     }
 

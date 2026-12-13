@@ -104,7 +104,7 @@ namespace FixSteps.Forms.PartB
             summary.Controls.Add(_totalsLabel, 0, r);
             summary.SetColumnSpan(_totalsLabel, 2);
             r++;
-            var completeBtn = Theme.Button("Complete & Print Receipt", CompleteSale, ButtonVariant.Primary);
+            var completeBtn = Theme.Button("Save sale & preview receipt", CompleteSale, ButtonVariant.Primary);
             summary.Controls.Add(completeBtn, 0, r);
             summary.SetColumnSpan(completeBtn, 2);
 
