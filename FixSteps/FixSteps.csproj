@@ -5,6 +5,7 @@
     <LangVersion>7.3</LangVersion>
     <RootNamespace>FixSteps</RootNamespace>
     <AssemblyName>FixSteps</AssemblyName>
+    <ApplicationIcon>Resources\fixsteps.ico</ApplicationIcon>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
   <ItemGroup>

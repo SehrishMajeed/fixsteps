@@ -26,6 +26,9 @@ internal static class Program
             Check(Passwords.Verify("test-password",hash),"PBKDF2 correct password");
             Check(!Passwords.Verify("wrong",hash),"PBKDF2 wrong password");
             Check(hash!=Passwords.Hash("test-password"),"Independent random password salts");
+            Check(FixSteps.BLL.RepairWorkflow.CanMove("Diagnosing","In Repair"),"Optional waiting-for-parts path");
+            Check(!FixSteps.BLL.RepairWorkflow.CanMove("Received","Delivered"),"Reject skipped workflow stages");
+            if(Array.IndexOf(args,"--integration")>=0) IntegrationTests.Run();
             Console.WriteLine("TOTAL PASSED: "+_passed); return 0;
         }
         catch(Exception error) { Console.Error.WriteLine(error.Message); return 1; }

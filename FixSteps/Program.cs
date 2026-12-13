@@ -1,5 +1,6 @@
 using System;
 using System.Windows.Forms;
+using FixSteps.Forms.Shared;
 
 namespace FixSteps
 {
@@ -10,7 +11,14 @@ namespace FixSteps
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form { Text = "FixSteps — Shared foundation", Width = 1100, Height = 720 });
+            while(true)
+            {
+                using(var login=new LoginForm())
+                {
+                    if(login.ShowDialog()!=DialogResult.OK) return;
+                    using(var shell=new MainMDIForm(login.Session)) Application.Run(shell);
+                }
+            }
         }
     }
 }
