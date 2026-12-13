@@ -18,4 +18,4 @@
 - [ ] Add genuine Part B screenshots to the existing README. Architecture, setup, contribution limitations, and viva guide are already documented.
 - [ ] Verify fresh database setup and printing; the copied Windows demo launch works against this machine's existing LocalDB, while another Windows computer remains untested.
 - [ ] Obtain verified student names, roll numbers, section, contribution details, and teacher brief if separate. Then generate and inspect the academic PDF and named source ZIP.
-- [ ] Check PR #2 mergeability and required checks, review and merge only after acceptance gates; tag v1.0.0 only after verification. GitHub connector currently returns 404 for this private PR and `gh` is unavailable locally.
+- [ ] Check PR #2 mergeability after GitHub finishes its merge-status check, review and merge only after acceptance gates; tag v1.0.0 only after verification. GitHub UI shows a draft PR with 0 checks and no reviews; its evidence comment was updated to 70/70.
