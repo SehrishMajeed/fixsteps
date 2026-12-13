@@ -13,10 +13,10 @@
 - [x] Add requirement evidence matrix, attribution review and viva guide. Original teacher brief and verified teammate contribution details remain unavailable.
 - [x] Push `feature/part-b` to draft PR #2 (`9b90d52`); copied Release EXE launched, signed in against existing LocalDB, and opened Dashboard. Demo ZIP assembled and file-checked outside the repository.
 - [ ] Visually verify receipt print preview and all Part B screens at high DPI. The final checkout totals layout and genuine inventory, checkout, receipt-history and report screenshots were verified at current desktop size.
-- [ ] Complete manual customer → repair → payment → delivery, inventory and printing checks with a real printer or PDF print target. Automated coverage does not establish UI or physical printing success.
+- [ ] Complete manual customer → repair → payment → delivery, inventory CRUD and actual printing checks with a real printer or PDF print target. Automated coverage and preview do not establish physical/PDF printing success.
 - [ ] Review billing edge cases, reporting definitions, and existing database compatibility before release. Do not reinitialize a populated database.
 - [x] Add genuine Part B screenshots to the existing README. Architecture, setup, contribution limitations, and viva guide are documented.
-- [x] Complete one live accessory checkout on an isolated database; confirm the paid receipt preview and stock decrement in SQL. Actual PDF/physical printing remains unverified.
+- [x] Complete one live accessory checkout on an isolated database; confirm the paid receipt preview, saved-receipt reprint preview, and stock decrement in SQL. Actual PDF/physical printing remains unverified.
 - [ ] Verify fresh database setup and printing; the copied Windows demo launch works against this machine's existing LocalDB, while another Windows computer remains untested.
 - [ ] Obtain verified student names, roll numbers, section, contribution details, and teacher brief if separate. Then generate and inspect the academic PDF and named source ZIP.
 - [ ] Check PR #2 mergeability after GitHub finishes its merge-status check, review and merge only after acceptance gates; tag v1.0.0 only after verification. GitHub UI shows a draft PR with 0 checks and no reviews; its evidence comment was updated to 70/70.

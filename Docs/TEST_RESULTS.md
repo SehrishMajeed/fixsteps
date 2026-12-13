@@ -7,6 +7,7 @@
 - Launched the rebuilt Release application against isolated database `FixStepsTests_20261213230557`. Viewed Dashboard, Inventory, Sales & Billing, Receipt History, Reports, and the report print preview at the current desktop size. Confirmed the corrected headings and controls; captured genuine 1950 × 1110 application screenshots under `Docs/screenshots/`.
 - The final checkout totals layout was visually confirmed and recaptured. No Part B printing to PDF, high-DPI inspection, or full manual customer-to-delivery journey has been verified in this checkpoint.
 - Live accessory sale on isolated database `FixStepsTests_20261213230557`: added one `DEMO-001` item, entered Rs. 150.00 paid by cash, saved receipt `RCP-2026-0003`, and viewed the genuine receipt print preview. A read-only SQL check confirmed total Rs. 150.00, paid Rs. 150.00, balance Rs. 0.00, sold quantity 1, and stock now 0. The preview is captured in `Docs/screenshots/10_receipt_preview.png`; actual PDF or physical output was not confirmed.
+- Opened Receipt History, selected `RCP-2026-0003`, and verified that **Reprint selected receipt** reopened the same saved receipt in print preview. No second sale was created by this action.
 - The copied Release EXE in the demo folder launched on this Windows machine, accepted the fictional seeded admin login against the existing LocalDB, and opened Dashboard. Fresh database setup and launch on another machine remain unverified.
 
 ## Part B checkpoint — 13 December 2026
