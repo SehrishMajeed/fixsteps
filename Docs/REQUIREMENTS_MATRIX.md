@@ -15,7 +15,7 @@ Source basis: `PROJECT_SPEC.md` and the supplied FixSteps roadmap. A separate te
 | Device registration and IMEI | `BLL/DeviceService.cs`, `Helpers/Validator.cs` | Luhn, duplicate and persistence checks | Test verified |
 | Repair tracking and notifications | `BLL/RepairService.cs`, `DAL/RepairRepository.cs`, `OverviewRepository.cs` | Status, history, notification and rollback checks | Test verified |
 | Spare parts, accessories and stock | `InventoryService`, `InventoryRepository`, `BillingRepository.UseInRepair`; `InventoryForm` | Adjustment, low-stock, insufficient stock, retry and cancelled-job checks | Test and normal UI verified |
-| Billing and receipt printing | `BillingService`, `BillingRepository`, `ReceiptPrinter` | Totals, duplicate bill and receipt-line checks; live receipt history viewed | Database test and history UI verified; receipt print/output pending |
+| Billing and receipt printing | `BillingService`, `BillingRepository`, `ReceiptPrinter` | Totals, duplicate bill and receipt-line checks; live paid accessory receipt and preview | Database test, checkout and preview verified; PDF/physical output pending |
 | Sales reports | `Forms/PartB/ReportsForm.cs`, `BillingRepository.SalesList` | Normal-size report opened with live SQL data | UI opened; populated report and printed output pending |
 | Source code and SQL scripts | Solution, `Database/01_schema.sql`, `02_seed_data.sql`, `Initialize.ps1` | Tracked files present | Verified; submission ZIP pending |
 | Academic PDF report | Requested final deliverable | Student names and roll numbers awaiting verification | Pending |
