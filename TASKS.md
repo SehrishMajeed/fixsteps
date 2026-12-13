@@ -11,8 +11,11 @@
 - [x] Release build: 0 warnings, 0 errors; isolated SQL integration suite: 70/70 passing on 13 December 2026. See `Docs/TEST_RESULTS.md`.
 - [x] Inspect live normal-size Dashboard, Inventory, Sales and Reports; correct observed inventory headings, misleading print action and billed-sales wording. Rebuilt UI still needs recapture.
 - [x] Add requirement evidence matrix, attribution review and viva guide. Original teacher brief and verified teammate contribution details remain unavailable.
+- [x] Push `feature/part-b` to draft PR #2 (`9b90d52`); copied Release EXE launched, signed in against existing LocalDB, and opened Dashboard. Demo ZIP assembled and file-checked outside the repository.
 - [ ] Visually verify every Part B screen in the running app at normal and high DPI; capture genuine inventory, checkout, receipt, and report screenshots.
 - [ ] Complete manual customer → repair → payment → delivery, inventory and printing checks with a real printer or PDF print target. Automated coverage does not establish UI or physical printing success.
 - [ ] Review billing edge cases, reporting definitions, and existing database compatibility before release. Do not reinitialize a populated database.
-- [ ] Refresh README with verified Part B screenshots, architecture, setup and honest contributions; prepare academic PDF, runnable Windows package, SQL setup, source ZIP, and live demo guide.
-- [ ] Push `feature/part-b`, open PR, review and merge after the above release gates; tag v1.0.0 only after verification.
+- [ ] Add genuine Part B screenshots to the existing README. Architecture, setup, contribution limitations, and viva guide are already documented.
+- [ ] Verify fresh database setup and printing; the copied Windows demo launch works against this machine's existing LocalDB, while another Windows computer remains untested.
+- [ ] Obtain verified student names, roll numbers, section, contribution details, and teacher brief if separate. Then generate and inspect the academic PDF and named source ZIP.
+- [ ] Check PR #2 mergeability and required checks, review and merge only after acceptance gates; tag v1.0.0 only after verification. GitHub connector currently returns 404 for this private PR and `gh` is unavailable locally.
