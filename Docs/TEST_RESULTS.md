@@ -16,7 +16,6 @@ The successful automated run verifies service/database behavior, not every scree
 - On isolated fictional data, an existing repair's Rs. 3,500 balance was settled, zero balance was confirmed in the saved receipt data, and the repair was moved to `Delivered` with a handoff remark. This was not a new customer-to-delivery flow from the first UI form.
 - The standalone demo executable launched to the FixSteps sign-in window. Credentials were not submitted during this verification, so successful sign-in and navigation are not claimed.
 - Genuine showcase screenshots document the populated dashboard, customer/device records, repair workspace, inventory, checkout, receipt history and reports. The showcase data is fictional.
-- Populated screens were visually reviewed at 150% scaling. In a separate attempt against `FixStepsShowcase`, the Customers screen opened but an always-on-top SimpleTimer window covered the primary controls; no new records were created in that attempt.
 - `FixSteps-Windows-v1.0.0.zip` was assembled from the existing Release executable and configuration without rebuilding. Its nine entries include the executable, configuration, SQL schema/seed/showcase scripts, setup scripts, installation guide and third-party notices. The archive extracted successfully; its executable was launched and reached the sign-in window. The package is not a published GitHub release.
 
 ## Not verified
