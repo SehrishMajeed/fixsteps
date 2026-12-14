@@ -1,5 +1,10 @@
 # Portfolio and release status
 
+## Completed sign-off work
+- [x] Recorded the existing Release build result (0 warnings, 0 errors) and isolated SQL suite result (76/76). No rebuild or test rerun was performed for the documentation-only changes.
+- [x] Recorded the manual acceptance checks and asset-rights confirmation that remain unverified; stable v1.0.0 publication is intentionally on hold.
+- [x] Attempted final GitHub updates. The shared browser remains signed out, so the repository About description/topics and PR #3 closure are blocked pending authenticated access.
+
 ## Verified
 - PR #1 and PR #2 are merged. PR #3 (`release/academic-delivery`) was reviewed against current `main`; its documentation is superseded and it remains an open draft pending GitHub access to close it.
 - Release build: 0 warnings, 0 errors. Isolated SQL suite: 76/76 on `FixStepsTests_20261214171544`; production `FixStepsDB` was not reset.
