@@ -4,7 +4,7 @@ Evidence labels distinguish source inspection, automated checks and live applica
 
 | Requirement | Implementation | Evidence and status |
 | --- | --- | --- |
-| Windows Forms desktop application and multi-form navigation | C# 7.3, .NET Framework 4.8, MDI shell | Release build passed; app launch to sign-in verified |
+| Windows Forms desktop application and multi-form navigation | C# 7.3, .NET Framework 4.8, MDI shell | Recorded Release build passed; packaged sign-in and Customers navigation through the Navigate menu observed |
 | Customer and device management | Services and parameterized repositories; phone normalization and IMEI validation | CRUD, duplicate rejection and persistence covered by the isolated test suite |
 | Repair tracking | Repair jobs, status workflow, history, notifications and concurrency checks | Automated status, rollback, access and persistence checks passed; a prior live balance settlement and paid delivery were observed |
 | Inventory and parts | Products, categories, suppliers, stock log, reorder level and repair-part usage | Automated create/read, stock adjustment, insufficient stock and repeat-operation checks passed; complete manual UI CRUD remains unverified |
