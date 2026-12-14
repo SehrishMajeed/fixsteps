@@ -1,4 +1,9 @@
 # Current state
+- [x] Final product polish: shared navigation/accessibility and table readability; latest populated screens reviewed at 150% scaling. Genuine showcase screenshots, separate `FixStepsShowcase` setup, 6-page draft PDF with authentic UOG emblem, and updated README are prepared.
+- [x] Final Release build 0 warnings/errors and isolated SQL regression 76/76 on `FixStepsTests_20261214121623` (14 Dec 2026).
+- [ ] Confirm actual individual contributions by Sehrish and Minahil; replace the explicit draft disclosure in the academic report, then create the exact `SecA_A16_141_110.zip` submission name. Section A and both roll numbers are already confirmed.
+- [ ] Verify actual PDF or physical print output, a fully fresh customer-to-delivery UI journey, and fresh setup on another Windows computer before claiming full release readiness.
+- [ ] Keep PR #2 draft and the repository private until acceptance, teammate account identity, and publication permission are resolved; do not tag v1.0.0 yet.
 - [x] Read roadmap and inspect environment.
 - [x] Select architecture, PDF, database-design, UI/UX and verification skills.
 - [x] Confirm authenticated Git account SehrishMajeed.
@@ -21,5 +26,5 @@
 - [ ] Verify fresh database setup and printing; the copied Windows demo launch works against this machine's existing LocalDB, while another Windows computer remains untested.
 - [x] Generate and inspect a draft academic PDF with genuine screenshots and the supplied student names and roll numbers. The teacher's rules image is saved in `Docs/reference/teacher_rules.png`.
 - [x] Assemble and integrity-check an 80-entry preview source ZIP containing the Visual Studio solution, SQL setup, genuine screenshots, teacher rules and draft PDF.
-- [ ] Confirm section A and each student's actual contribution, then finalize the PDF and correctly named source ZIP. The draft explicitly marks these as unverified.
+- [ ] Confirm each student's actual contribution, then finalize the PDF and correctly named source ZIP. Section A is confirmed; the draft explicitly marks the contribution allocation as unverified.
 - [ ] Review and merge PR #2 only after acceptance gates; tag v1.0.0 only after verification. GitHub UI last showed a draft PR with 0 checks and no reviews; update its evidence comment to 76/76 after pushing the payment fix.

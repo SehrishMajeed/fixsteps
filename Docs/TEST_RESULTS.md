@@ -1,5 +1,12 @@
 # Validation evidence — 13 December 2026
 
+## Final product-polish regression — 14 December 2026
+- The Release solution build completed with **0 warnings and 0 errors** after the shared navigation, 150% DPI dialog/date sizing, inventory column, and checkout cart changes.
+- `Tests/Run-Integration.ps1` completed **76/76** checks against newly created isolated LocalDB database `FixStepsTests_20261214121623`. `FixStepsDB` was not reinitialized.
+- The updated executable was launched against separate `FixStepsShowcase`. At 150% desktop scaling, the populated overview, customers, devices, repairs, repair details, inventory, checkout cart, receipt history, and reports were visually reviewed. Genuine captures are in `Docs/screenshots/12_overview_showcase.png` through `20_reports_showcase.png`.
+- The showcase database contains 5 fictional customers, 4 devices, 4 repairs, 3 existing sales and stock activity. Its reported Rs. 13,850 billed total comes from the three persisted sales and includes an unpaid balance. The separate showcase setup script does not modify `FixStepsDB`.
+- Actual PDF/physical printing and a fresh installation on another Windows machine remain unverified. The fully fresh customer-to-delivery journey has automated coverage, while the earlier live UI check began from an existing fictional repair.
+
 ## Final payment and delivery checkpoint — 14 December 2026
 - Release build passed with 0 warnings and 0 errors. `Tests/Run-Integration.ps1` passed **76/76** unit and isolated SQL integration checks on `FixStepsTests_20261213232328`; production `FixStepsDB` was untouched.
 - The added checks cover a partially paid repair's delivery rejection, technician settlement denial, counter balance collection, persisted settlement, duplicate settlement rejection, and successful delivery after payment.

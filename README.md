@@ -18,7 +18,7 @@
 
 ---
 
-![FixSteps Shop Overview](Docs/screenshots/03_dashboard_max.png)
+![FixSteps Shop Overview](Docs/screenshots/12_overview_showcase.png)
 
 ## Why FixSteps
 
@@ -30,7 +30,7 @@ Mobile repair shops often track customer devices, 15-digit IMEIs, repair stages,
 - **Live Shop Overview:** Real-time SQL Server KPI cards (`Received today`, `In repair`, `Ready for pickup`, `Delivered this month`, `Low-stock items`) and recent repairs grid.
 - **Customer Management:** Full CRUD, debounced search, Pakistani mobile normalization (`+923XXXXXXXXX`), `MaskedTextBox` input, and foreign-key delete protection.
 - **Device Registry:** 15-digit IMEI validation (Regex + Luhn checksum), duplicate IMEI prevention, and customer ownership binding.
-- **Repair Intake & Tracking:** Sequential job numbers (`JOB-YYYY-XXXX`), technician assignment, estimate/advance/expected-date validation, `MonthCalendar` + `DateTimePicker` filtering, and optimistic concurrency (`RowVersion`).
+- **Repair Intake & Tracking:** Sequential job numbers (`FS-R-YYYY-XXXX`), technician assignment, estimate/advance/expected-date validation, `MonthCalendar` + `DateTimePicker` filtering, and optimistic concurrency (`RowVersion`).
 - **Workflow & Audit Trail:** Enforced status state machine (`Received` → `Diagnosing` → `Waiting for Parts` → `In Repair` → `Ready for Pickup` → `Delivered` / `Cancelled` / `Unrepairable`), permanent `RepairStatusLog`, and automated in-app `Notifications` with 30-second polling.
 - **Automated Intake Printing:** Native `PrintDocument` + `PrintPreviewDialog` repair intake slip (`RepairSlip`).
 - **Inventory:** Product records, category filtering, stock adjustment log, repair part consumption, and low-stock signals.
@@ -41,11 +41,11 @@ Mobile repair shops often track customer devices, 15-digit IMEIs, repair stages,
 
 | Sign In | Customers |
 | :---: | :---: |
-| ![Login](Docs/screenshots/01_login.png) | ![Customers](Docs/screenshots/04_customers.png) |
+| ![Login](Docs/screenshots/01_login.png) | ![Customers](Docs/screenshots/13_customers_showcase.png) |
 
 | Devices | Repair Workspace |
 | :---: | :---: |
-| ![Devices](Docs/screenshots/05_devices.png) | ![Repairs](Docs/screenshots/06_repairs.png) |
+| ![Devices](Docs/screenshots/14_devices_showcase.png) | ![Repairs](Docs/screenshots/15_repairs_showcase.png) |
 
 | Notifications |
 | :---: |
@@ -53,11 +53,11 @@ Mobile repair shops often track customer devices, 15-digit IMEIs, repair stages,
 
 | Inventory | Checkout |
 | :---: | :---: |
-| ![Inventory](Docs/screenshots/07_inventory.png) | ![Checkout](Docs/screenshots/08_checkout.png) |
+| ![Inventory](Docs/screenshots/17_inventory_showcase.png) | ![Checkout](Docs/screenshots/18_checkout_showcase.png) |
 
 | Reports | Receipt History |
 | :---: | :---: |
-| ![Reports](Docs/screenshots/09_reports.png) | ![Receipt History](Docs/screenshots/11_receipt_history.png) |
+| ![Reports](Docs/screenshots/20_reports_showcase.png) | ![Receipt History](Docs/screenshots/19_receipt_history_showcase.png) |
 
 ![Genuine paid accessory receipt print preview](Docs/screenshots/10_receipt_preview.png)
 
@@ -67,10 +67,10 @@ FixSteps follows a strict 3-layer architecture (**Forms → BLL → DAL → SQL 
 
 ```mermaid
 flowchart LR
-    UI["WinForms UI<br/>(MainMDIForm, Part A and Part B Forms)"] --> BLL["Business Logic Layer<br/>(Auth, Customer, Device, Repair, Inventory, Billing)"]
+    UI["WinForms UI<br/>(MDI shell and feature screens)"] --> BLL["Business Logic Layer<br/>(Auth, Customer, Device, Repair, Inventory, Billing)"]
     BLL --> DAL["Data Access Layer<br/>(Parameterized ADO.NET Repositories)"]
     DAL --> DB[("SQL Server / LocalDB<br/>FixStepsDB")]
-    BLL -. "IPartBModule" .-> PartB["Part B Integration<br/>Inventory, Billing & Reports"]
+    BLL -. "IPartBModule" .-> Commerce["Inventory, Billing & Reports"]
 ```
 
 - **Shared Design System (`FixSteps/Helpers/Theme.cs`):** Cohesive Linear/Stripe/Fluent-inspired tokens (`#F8FAFC` background, `#FFFFFF` surface, `#2563EB` primary, `#18181B` text, `#64748B` secondary, `#E4E4E7` border, `Segoe UI` typography, 4–32px spacing scale).
@@ -115,12 +115,12 @@ flowchart LR
 
 ```text
 ├── Database/           # 01_schema.sql, 02_seed_data.sql, Initialize.ps1
-├── Docs/               # TEST_RESULTS.md, PART_B_HANDOFF.md, screenshots/
+├── Docs/               # Test evidence, requirements matrix, screenshots/
 ├── FixSteps/
 │   ├── BLL/            # Services, Access control, RepairWorkflow, IPartBModule
 │   ├── Controls/       # StatCard, EmptyStatePanel, StatusBadge, RepairTimeline, SearchTextBox
 │   ├── DAL/            # DbHelper + parameterized ADO.NET repositories
-│   ├── Forms/          # Shared shell, PartA and PartB screens
+│   ├── Forms/          # Shared shell and feature screens
 │   ├── Helpers/        # Theme, Validator, Passwords, Errors, print helpers
 │   ├── Models/         # Entities & UserSession
 │   └── Resources/      # fixsteps.ico
@@ -129,4 +129,4 @@ flowchart LR
 
 ## Evidence, attribution and limitations
 
-The screenshots above are genuine captures from the running Windows application. The Part B captures use fictional records in an isolated SQL test database. A paid accessory checkout, receipt reprint preview, repair balance settlement and subsequent delivery were verified; physical/PDF print output, a new customer-to-delivery journey entirely through the UI, high-DPI layout, and fresh setup on another Windows machine remain unverified. Balance collection updates the original receipt's cumulative amount using its recorded payment method; separate payment event history is not implemented. See `Docs/REQUIREMENTS_MATRIX.md` for requirement evidence, `THIRD_PARTY_NOTICES.md` for dependency and design attribution, and `TASKS.md` for open release gates. Git commits record repository activity; they do not establish individual contribution percentages or prove that no external assistance was used.
+The screenshots above are genuine captures from the running Windows application. Populated overview, customer, device, repair, inventory, checkout and report captures use fictional records in a separate showcase SQL database. A paid accessory checkout, receipt reprint preview, repair balance settlement and subsequent delivery were verified; physical/PDF print output, a new customer-to-delivery journey entirely through the UI, exhaustive high-DPI layout, and fresh setup on another Windows machine remain unverified. Balance collection updates the original receipt's cumulative amount using its recorded payment method; separate payment event history is not implemented. See `Docs/REQUIREMENTS_MATRIX.md` for requirement evidence, `THIRD_PARTY_NOTICES.md` for dependency and design attribution, and `TASKS.md` for open release gates. Git commits record repository activity; they do not establish individual contribution percentages or prove that no external assistance was used.
