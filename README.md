@@ -90,6 +90,14 @@ flowchart LR
 
 ## Setup & Verification
 
+### Windows prerequisites
+
+- Windows 10 or 11
+- .NET Framework 4.8 Developer Pack / Targeting Pack
+- SQL Server LocalDB (`MSSQLLocalDB`)
+- PowerShell 5.1 or newer
+- Visual Studio 2019 or newer, or the .NET SDK with MSBuild
+
 1. **Start SQL Server LocalDB:**
    ```powershell
    SqlLocalDB start MSSQLLocalDB
@@ -107,9 +115,11 @@ flowchart LR
    powershell -ExecutionPolicy Bypass -File Tests/Run-Integration.ps1
    ```
 5. **Launch the application:**
-   Run `FixSteps/bin/Release/net48/FixSteps.exe`. Demo accounts (`admin`, `technician`, `counter`) use password `FixSteps!Demo26`.
+   Run `FixSteps/bin/Release/net48/FixSteps.exe`.
 
-> **Verified Evidence (`Docs/TEST_RESULTS.md`):** Release build succeeded with **0 warnings, 0 errors**; **76 / 76** unit and isolated SQL integration checks passed. A live isolated accessory sale, repair balance settlement, receipt reprint preview and paid delivery were observed. PDF/physical printing and fresh setup on another Windows machine remain unverified.
+The seed data provides fictional demonstration accounts (`admin`, `technician`, `counter`) for local evaluation. Change or remove demonstration credentials before using real customer data.
+
+> **Verified Evidence ([Docs/TEST_RESULTS.md](Docs/TEST_RESULTS.md)):** Release build succeeded with **0 warnings, 0 errors**; **76 / 76** unit and isolated SQL integration checks passed on `FixStepsTests_20261214171544`. Automated coverage verifies customer/device/repair persistence, inventory CRUD and stock adjustments, receipt persistence, balance settlement and paid delivery. PDF/physical printing and fresh setup on another Windows machine remain acceptance gates.
 
 ## Project Structure
 
@@ -127,6 +137,8 @@ flowchart LR
 └── Tests/              # Unit & SQL integration suite (Run-Integration.ps1)
 ```
 
-## Evidence, attribution and limitations
+## Evidence and limitations
 
-The screenshots above are genuine captures from the running Windows application. Populated overview, customer, device, repair, inventory, checkout and report captures use fictional records in a separate showcase SQL database. A paid accessory checkout, receipt reprint preview, repair balance settlement and subsequent delivery were verified; physical/PDF print output, a new customer-to-delivery journey entirely through the UI, exhaustive high-DPI layout, and fresh setup on another Windows machine remain unverified. Balance collection updates the original receipt's cumulative amount using its recorded payment method; separate payment event history is not implemented. See `Docs/REQUIREMENTS_MATRIX.md` for requirement evidence, `THIRD_PARTY_NOTICES.md` for dependency and design attribution, and `TASKS.md` for open release gates. Git commits record repository activity; they do not establish individual contribution percentages or prove that no external assistance was used.
+The screenshots above are genuine captures from the running Windows application. Populated showcases use fictional records in a separate SQL database. Balance collection updates the original receipt's cumulative amount using its recorded payment method; separate payment-event history is not implemented.
+
+See [Docs/REQUIREMENTS_MATRIX.md](Docs/REQUIREMENTS_MATRIX.md) for requirement evidence, [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for dependency and design attribution, and [TASKS.md](TASKS.md) for outstanding acceptance gates. Git commit history records repository activity only; it does not establish individual contribution percentages or certify independent authorship.

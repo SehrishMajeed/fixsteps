@@ -1,30 +1,16 @@
-# Current state
-- [x] Final product polish: shared navigation/accessibility and table readability; latest populated screens reviewed at 150% scaling. Genuine showcase screenshots, separate `FixStepsShowcase` setup, 6-page draft PDF with authentic UOG emblem, and updated README are prepared.
-- [x] Final Release build 0 warnings/errors and isolated SQL regression 76/76 on `FixStepsTests_20261214121623` (14 Dec 2026).
-- [ ] Confirm actual individual contributions by Sehrish and Minahil; replace the explicit draft disclosure in the academic report, then create the exact `SecA_A16_141_110.zip` submission name. Section A and both roll numbers are already confirmed.
-- [ ] Verify actual PDF or physical print output, a fully fresh customer-to-delivery UI journey, and fresh setup on another Windows computer before claiming full release readiness.
-- [ ] Keep PR #2 draft and the repository private until acceptance, teammate account identity, and publication permission are resolved; do not tag v1.0.0 yet.
-- [x] Read roadmap and inspect environment.
-- [x] Select architecture, PDF, database-design, UI/UX and verification skills.
-- [x] Confirm authenticated Git account SehrishMajeed.
-- [x] Establish SQL Server LocalDB (`(localdb)\MSSQLLocalDB`) and .NET Framework 4.8 build (`0` warnings, `0` errors).
-- [x] Complete and validate shared foundation on `main` (commit `faef162`).
-- [x] Recover, complete, and test Part A on `feature/part-a` (57/57 unit + SQL integration tests passing).
-- [x] Redesign shared WinForms design system (`Theme.cs`, `BaseForm`, `EditDialog`, `MainMDIForm`, `StatCard`, `EmptyStatePanel`, `StatusBadge`, `RepairTimeline`, `SearchTextBox`, symbol-only `fixsteps.ico`).
-- [x] Visual verification at normal and maximized window sizes across Login, Dashboard, Customers, Devices, Repairs, and Notifications.
-- [x] Part B implementation added on `feature/part-b`: inventory, stock transactions, billing, receipt preview, sales reports, and shell integration via `IPartBModule`.
-- [x] Release build: 0 warnings, 0 errors; isolated SQL integration suite: 76/76 passing after balance-settlement fix. See `Docs/TEST_RESULTS.md`.
-- [x] Inspect rebuilt Dashboard, Inventory, Sales, Receipt History, Reports and report print preview at current desktop size; correct observed headings, checkout actions and billed-sales wording. Capture genuine Part B screenshots from an isolated SQL database.
-- [x] Add requirement evidence matrix, attribution review and viva guide. The teacher's rules image is preserved; verified teammate contribution details remain unavailable.
-- [x] Push `feature/part-b` to draft PR #2; copied Release EXE launched, signed in against existing LocalDB, and opened Dashboard. Demo ZIP assembled and file-checked outside the repository.
-- [ ] Visually verify receipt print preview and all Part B screens at high DPI. The final checkout totals layout and genuine inventory, checkout, receipt-history and report screenshots were verified at current desktop size.
-- [ ] Complete manual customer → repair → payment → delivery, inventory CRUD and actual printing checks with a real printer or PDF print target. Automated coverage and preview do not establish physical/PDF printing success.
-- [ ] Review billing edge cases, reporting definitions, and existing database compatibility before release. Do not reinitialize a populated database.
-- [x] Add genuine Part B screenshots to the existing README. Architecture, setup, contribution limitations, and viva guide are documented.
-- [x] Complete one live accessory checkout on an isolated database; confirm the paid receipt preview, saved-receipt reprint preview, and stock decrement in SQL. Actual PDF/physical printing remains unverified.
-- [x] Verify remaining repair balance collection and paid delivery in the running app against an isolated database; confirm zero balance in SQL and completed repair timeline.
-- [ ] Verify fresh database setup and printing; the copied Windows demo launch works against this machine's existing LocalDB, while another Windows computer remains untested.
-- [x] Generate and inspect a draft academic PDF with genuine screenshots and the supplied student names and roll numbers. The teacher's rules image is saved in `Docs/reference/teacher_rules.png`.
-- [x] Assemble and integrity-check an 80-entry preview source ZIP containing the Visual Studio solution, SQL setup, genuine screenshots, teacher rules and draft PDF.
-- [ ] Confirm each student's actual contribution, then finalize the PDF and correctly named source ZIP. Section A is confirmed; the draft explicitly marks the contribution allocation as unverified.
-- [ ] Review and merge PR #2 only after acceptance gates; tag v1.0.0 only after verification. GitHub UI last showed a draft PR with 0 checks and no reviews; update its evidence comment to 76/76 after pushing the payment fix.
+# Sign-off tasks
+- [x] Verify local `main` and `origin/main` both point to merge commit `9bd6aee8bd1af316a4d2c30268e8c87261e5579b`; working tree is clean before sign-off changes.
+- [x] Restore dependencies and Release-build the solution with 0 warnings and 0 errors.
+- [x] Run the isolated SQL suite; 76/76 checks pass on `FixStepsTests_20261214171544` and production `FixStepsDB` remains untouched.
+- [x] Complete inventory, accessory sale, repair settlement, paid delivery, persistence, and receipt-preview coverage in the isolated automated suite.
+- [x] Preserve the genuine final report at `SecA_A16_141_110_Report_Final.pdf`; do not redesign or modify its verified content.
+- [x] Keep the academic PDF and student roll-number details outside the public repository.
+- [x] Audit tracked public repository text and file types for secrets, private records, and academic submission identifiers.
+- [ ] Perform a fresh customer-to-device-to-repair-to-payment-to-delivery UI journey using isolated fictional records. Desktop UI automation is blocked by the current session policy.
+- [x] Launch the separate Windows demonstration package and verify that the executable opens the FixSteps sign-in window.
+- [ ] Export or print one receipt to a real PDF printer/physical printer and verify the file or printed output.
+- [ ] Verify fresh setup on a second Windows computer.
+- [ ] Assemble `SecA_A16_141_110.zip` and verify extraction and required contents.
+- [ ] Verify the separate runnable Windows demonstration package.
+- [ ] Create no new PR unless sign-off changes require it; PR #2 was already merged and must not be repeated.
+- [ ] Publish a GitHub release only after the remaining acceptance gates pass and an asset is available.

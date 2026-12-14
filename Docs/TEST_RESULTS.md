@@ -1,4 +1,14 @@
-# Validation evidence — 13 December 2026
+# Validation evidence
+
+## Fresh sign-off checkpoint — 14 December 2026
+- Local `main` and remote `origin/main` both resolve to merge commit `9bd6aee8bd1af316a4d2c30268e8c87261e5579b`.
+- `dotnet restore FixSteps.sln` restored the solution dependencies.
+- `dotnet build FixSteps.sln -c Release --no-restore` passed with **0 warnings and 0 errors**.
+- `Tests/Run-Integration.ps1` passed **76/76** checks against newly created isolated database `FixStepsTests_20261214171544`; `FixStepsDB` was not reinitialized.
+- The isolated suite verifies customer create/update/search/persistence, device CRUD and IMEI rules, repair creation/status transitions, inventory create/read/adjustment, low-stock alerts, accessory sales, repair consumption, receipt persistence, settlement, duplicate rejection, and paid delivery.
+- The exact academic report `SecA_A16_141_110_Report_Final.pdf` was found outside the repository and is 2,422,241 bytes; it was not modified or redesigned.
+- Actual PDF/physical printing, a fully fresh UI customer-to-delivery journey, and fresh setup on another Windows computer remain unverified.
+- The separate `FixSteps-Windows-Demo` package launched successfully and exposed the FixSteps sign-in window. Automated credential-entry and navigation could not proceed safely because the current desktop UI session blocked background field dispatch; this does not support an unverified sign-in claim.
 
 ## Final product-polish regression — 14 December 2026
 - The Release solution build completed with **0 warnings and 0 errors** after the shared navigation, 150% DPI dialog/date sizing, inventory column, and checkout cart changes.
