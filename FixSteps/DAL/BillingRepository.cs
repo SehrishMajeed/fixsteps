@@ -253,6 +253,41 @@ namespace FixSteps.DAL
             }
         }
 
+        public decimal SettleBalance(int saleId)
+        {
+            using (var c = DbHelper.Open())
+            using (var tx = c.BeginTransaction())
+            {
+                try
+                {
+                    decimal balance;
+                    using (var read = new SqlCommand(
+                        "SELECT Total-AdvanceApplied-AmountPaid FROM Sales WITH (UPDLOCK, ROWLOCK) WHERE SaleID=@id", c, tx))
+                    {
+                        read.Parameters.AddWithValue("@id", saleId);
+                        var value = read.ExecuteScalar();
+                        if (value == null) throw new FixSteps.Helpers.ValidationException("SaleID", "Select a saved receipt.");
+                        balance = Convert.ToDecimal(value);
+                    }
+                    if (balance <= 0)
+                        throw new FixSteps.Helpers.ValidationException("SaleID", "This receipt is already fully paid.");
+                    using (var update = new SqlCommand(
+                        "UPDATE Sales SET AmountPaid=Total-AdvanceApplied WHERE SaleID=@id", c, tx))
+                    {
+                        update.Parameters.AddWithValue("@id", saleId);
+                        update.ExecuteNonQuery();
+                    }
+                    tx.Commit();
+                    return balance;
+                }
+                catch
+                {
+                    tx.Rollback();
+                    throw;
+                }
+            }
+        }
+
         public DataTable SalesList(DateTime? from, DateTime? to)
         {
             const string sql = @"SELECT s.SaleID, s.ReceiptNo, s.SaleDate,

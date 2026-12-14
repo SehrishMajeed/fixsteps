@@ -58,6 +58,12 @@ namespace FixSteps.BLL
             return _repository.SalesList(from, to);
         }
 
+        public decimal SettleBalance(int saleId)
+        {
+            Access.Require(_user, "Admin", "Counter");
+            return _repository.SettleBalance(saleId);
+        }
+
         public DataRow GetSale(int saleId)
         {
             Access.Require(_user, "Admin", "Counter", "Technician");

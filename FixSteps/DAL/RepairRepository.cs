@@ -71,7 +71,7 @@ namespace FixSteps.DAL
                     if(!RepairWorkflow.CanMove(current,next)) throw new ValidationException("Status","This status transition is not allowed.");
                     if(next=="Delivered")
                         using(var command=DbHelper.Command(connection,transaction,"SELECT COUNT(*) FROM Sales WHERE JobID=@id AND AmountPaid+AdvanceApplied=Total",DbHelper.Parameter("@id",id)))
-                            if((int)command.ExecuteScalar()!=1) throw new ValidationException("Status","A paid repair bill is required. Billing is pending Part B integration.");
+                            if((int)command.ExecuteScalar()!=1) throw new ValidationException("Status","A fully paid repair bill is required before delivery.");
                     using(var command=DbHelper.Command(connection,transaction,"UPDATE RepairJobs SET Status=@next,DeliveredDate=CASE WHEN @next='Delivered' THEN GETDATE() ELSE NULL END WHERE JobID=@id",DbHelper.Parameter("@next",next),DbHelper.Parameter("@id",id))) command.ExecuteNonQuery();
                     using(var command=DbHelper.Command(connection,transaction,"INSERT INTO RepairStatusLog(JobID,OldStatus,NewStatus,Remarks,ChangedBy) VALUES(@id,@old,@next,@remarks,@user)",DbHelper.Parameter("@id",id),DbHelper.Parameter("@old",current),DbHelper.Parameter("@next",next),DbHelper.Parameter("@remarks",remarks),DbHelper.Parameter("@user",user.UserID))) command.ExecuteNonQuery();
                     string message="FixSteps: repair "+jobNo+" is now "+next+".";

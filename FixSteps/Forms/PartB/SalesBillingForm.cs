@@ -122,6 +122,8 @@ namespace FixSteps.Forms.PartB
             // Receipt History Tab
             var histBar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 48, Padding = new Padding(0, 4, 0, 8) };
             histBar.Controls.Add(Theme.Button("Reprint selected receipt", ReprintSelected, ButtonVariant.Primary));
+            if (_user.Role == "Admin" || _user.Role == "Counter")
+                histBar.Controls.Add(Theme.Button("Collect remaining balance", SettleSelected, ButtonVariant.Secondary));
             histBar.Controls.Add(Theme.Button("Refresh", LoadHistory, ButtonVariant.Secondary));
             historyTab.Controls.Add(Theme.Card(_salesGrid));
             historyTab.Controls.Add(histBar);
@@ -249,6 +251,26 @@ namespace FixSteps.Forms.PartB
                 if (_salesGrid.CurrentRow == null) throw new ValidationException("SaleID", "Select a receipt first.");
                 int saleId = (int)((DataRowView)_salesGrid.CurrentRow.DataBoundItem)["SaleID"];
                 ReceiptPrinter.Preview(this, _billing.GetSale(saleId), _billing.SaleItems(saleId));
+            });
+        }
+
+        private void SettleSelected()
+        {
+            Run(() =>
+            {
+                if (_salesGrid.CurrentRow == null) throw new ValidationException("SaleID", "Select a receipt first.");
+                int saleId = (int)((DataRowView)_salesGrid.CurrentRow.DataBoundItem)["SaleID"];
+                var sale = _billing.GetSale(saleId);
+                decimal balance = (decimal)sale["Total"] - (decimal)sale["AdvanceApplied"] - (decimal)sale["AmountPaid"];
+                if (balance <= 0) throw new ValidationException("SaleID", "This receipt is already fully paid.");
+                string method = sale["PaymentMethod"].ToString();
+                string message = string.Format("Confirm that Rs. {0:N2} was received by {1} for receipt {2}?", balance, method, sale["ReceiptNo"]);
+                if (MessageBox.Show(this, message, "Collect remaining balance", MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+                _billing.SettleBalance(saleId);
+                LoadHistory();
+                ReceiptPrinter.Preview(this, _billing.GetSale(saleId), _billing.SaleItems(saleId));
+                Notice.Text = "Balance collected for " + sale["ReceiptNo"];
             });
         }
     }

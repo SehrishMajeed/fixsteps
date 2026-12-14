@@ -305,7 +305,7 @@ namespace FixSteps.Forms.PartA
 
             _parts.DataSource = _service.Parts(_id);
 
-            Notice.Text = "Status history is permanent. Notifications are recorded with each change. Parts & billing: Part B pending.";
+            Notice.Text = "Status history is permanent. Notifications are recorded with each change. Review parts and billing in the tab above.";
         }
 
         private static int ProgressForStatus(string status)

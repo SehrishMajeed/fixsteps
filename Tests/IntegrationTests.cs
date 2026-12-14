@@ -114,6 +114,14 @@ internal static class IntegrationTests
         Program.Check(bill.SaleItems(accSaleId).Rows.Count==1,"Accessory receipt lists sold product");
         int repairBillId=bill.CreateRepairBill(billableJobId,500m,0m,500m,"Cash");
         Program.Check(bill.SaleItems(repairBillId).Rows.Count==1 && (decimal)bill.SaleItems(repairBillId).Rows[0]["LineTotal"]==4000m,"Repair receipt lists consumed part and price");
+        Reject(()=>repairs.ChangeStatus(billableJobId,"Delivered","Still owing",(byte[])repairs.Get(billableJobId)["RowVersion"]),"Partially paid repair cannot be delivered");
+        Reject(()=>new BillingService(technician).SettleBalance(repairBillId),"Technician cannot collect balance");
+        Program.Check(new BillingService(counter).SettleBalance(repairBillId)==3500m,"Counter collects outstanding repair balance");
+        Program.Check((decimal)bill.GetSale(repairBillId)["AmountPaid"]==4000m,"Settlement persists on original receipt");
+        Reject(()=>bill.SettleBalance(repairBillId),"Duplicate balance settlement rejected");
+        var paidJob=repairs.Get(billableJobId);
+        repairs.ChangeStatus(billableJobId,"Delivered","Paid and collected",(byte[])paidJob["RowVersion"]);
+        Program.Check(repairs.Get(billableJobId)["Status"].ToString()=="Delivered","Settled repair can be delivered");
         Program.Check(partB.GetTodaySalesTotal()>=4000m,"TodaySalesTotal reflects persisted sales");
         Reject(()=>bill.CreateRepairBill(id,1000m,0m,1000m,"Cash"),"Duplicate repair bill rejected");
     }

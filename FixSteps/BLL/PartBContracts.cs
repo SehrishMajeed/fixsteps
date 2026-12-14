@@ -2,7 +2,7 @@ using System.Windows.Forms;
 
 namespace FixSteps.BLL
 {
-    // Implement in Part B. The shell displays a pending state until integration.
+    // Part B services plug into the shared shell through this contract.
     public interface IPartBModule
     {
         Form CreateInventoryForm();
