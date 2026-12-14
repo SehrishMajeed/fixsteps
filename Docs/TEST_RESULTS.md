@@ -1,4 +1,11 @@
-# Validation evidence — 13 December 2026
+# Validation evidence — 13–14 December 2026
+
+## Final delivery audit — 14 December 2026
+
+- Git `origin/main` contains merged PR #2 at `9bd6aee`. Public repository visibility was checked. These facts supersede earlier draft/private status notes below, which are retained as a chronological record.
+- The final seven-page academic report and correctly named source ZIP were generated outside the repository. The ZIP passed CRC and extraction checks. The report contains genuine application captures and the group-supplied contribution split.
+- A new UI acceptance run launched the copied Release executable against isolated `FixStepsShowcase` and opened Customers. A separate always-on-top SimpleTimer popup blocked primary controls, so no fresh customer, device, or repair record was created in that run. The entire fresh workflow, manual inventory CRUD, actual PDF printing, and restart persistence remain **NOT TESTED** in this run.
+- No v1.0.0 tag or release is justified by this evidence. See `TASKS.md` for the remaining gates.
 
 ## Final product-polish regression — 14 December 2026
 - The Release solution build completed with **0 warnings and 0 errors** after the shared navigation, 150% DPI dialog/date sizing, inventory column, and checkout cart changes.

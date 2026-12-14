@@ -1,30 +1,18 @@
-# Current state
-- [x] Final product polish: shared navigation/accessibility and table readability; latest populated screens reviewed at 150% scaling. Genuine showcase screenshots, separate `FixStepsShowcase` setup, 6-page draft PDF with authentic UOG emblem, and updated README are prepared.
-- [x] Final Release build 0 warnings/errors and isolated SQL regression 76/76 on `FixStepsTests_20261214121623` (14 Dec 2026).
-- [ ] Confirm actual individual contributions by Sehrish and Minahil; replace the explicit draft disclosure in the academic report, then create the exact `SecA_A16_141_110.zip` submission name. Section A and both roll numbers are already confirmed.
-- [ ] Verify actual PDF or physical print output, a fully fresh customer-to-delivery UI journey, and fresh setup on another Windows computer before claiming full release readiness.
-- [ ] Keep PR #2 draft and the repository private until acceptance, teammate account identity, and publication permission are resolved; do not tag v1.0.0 yet.
-- [x] Read roadmap and inspect environment.
-- [x] Select architecture, PDF, database-design, UI/UX and verification skills.
-- [x] Confirm authenticated Git account SehrishMajeed.
-- [x] Establish SQL Server LocalDB (`(localdb)\MSSQLLocalDB`) and .NET Framework 4.8 build (`0` warnings, `0` errors).
-- [x] Complete and validate shared foundation on `main` (commit `faef162`).
-- [x] Recover, complete, and test Part A on `feature/part-a` (57/57 unit + SQL integration tests passing).
-- [x] Redesign shared WinForms design system (`Theme.cs`, `BaseForm`, `EditDialog`, `MainMDIForm`, `StatCard`, `EmptyStatePanel`, `StatusBadge`, `RepairTimeline`, `SearchTextBox`, symbol-only `fixsteps.ico`).
-- [x] Visual verification at normal and maximized window sizes across Login, Dashboard, Customers, Devices, Repairs, and Notifications.
-- [x] Part B implementation added on `feature/part-b`: inventory, stock transactions, billing, receipt preview, sales reports, and shell integration via `IPartBModule`.
-- [x] Release build: 0 warnings, 0 errors; isolated SQL integration suite: 76/76 passing after balance-settlement fix. See `Docs/TEST_RESULTS.md`.
-- [x] Inspect rebuilt Dashboard, Inventory, Sales, Receipt History, Reports and report print preview at current desktop size; correct observed headings, checkout actions and billed-sales wording. Capture genuine Part B screenshots from an isolated SQL database.
-- [x] Add requirement evidence matrix, attribution review and viva guide. The teacher's rules image is preserved; verified teammate contribution details remain unavailable.
-- [x] Push `feature/part-b` to draft PR #2; copied Release EXE launched, signed in against existing LocalDB, and opened Dashboard. Demo ZIP assembled and file-checked outside the repository.
-- [ ] Visually verify receipt print preview and all Part B screens at high DPI. The final checkout totals layout and genuine inventory, checkout, receipt-history and report screenshots were verified at current desktop size.
-- [ ] Complete manual customer → repair → payment → delivery, inventory CRUD and actual printing checks with a real printer or PDF print target. Automated coverage and preview do not establish physical/PDF printing success.
-- [ ] Review billing edge cases, reporting definitions, and existing database compatibility before release. Do not reinitialize a populated database.
-- [x] Add genuine Part B screenshots to the existing README. Architecture, setup, contribution limitations, and viva guide are documented.
-- [x] Complete one live accessory checkout on an isolated database; confirm the paid receipt preview, saved-receipt reprint preview, and stock decrement in SQL. Actual PDF/physical printing remains unverified.
-- [x] Verify remaining repair balance collection and paid delivery in the running app against an isolated database; confirm zero balance in SQL and completed repair timeline.
-- [ ] Verify fresh database setup and printing; the copied Windows demo launch works against this machine's existing LocalDB, while another Windows computer remains untested.
-- [x] Generate and inspect a draft academic PDF with genuine screenshots and the supplied student names and roll numbers. The teacher's rules image is saved in `Docs/reference/teacher_rules.png`.
-- [x] Assemble and integrity-check an 80-entry preview source ZIP containing the Visual Studio solution, SQL setup, genuine screenshots, teacher rules and draft PDF.
-- [ ] Confirm each student's actual contribution, then finalize the PDF and correctly named source ZIP. Section A is confirmed; the draft explicitly marks the contribution allocation as unverified.
-- [ ] Review and merge PR #2 only after acceptance gates; tag v1.0.0 only after verification. GitHub UI last showed a draft PR with 0 checks and no reviews; update its evidence comment to 76/76 after pushing the payment fix.
+# FixSteps acceptance status — 14 December 2026
+
+The teacher's supplied rules are preserved at `Docs/reference/teacher_rules.png`. Topic A16 is assigned; this record does not claim a separate originality approval. PR #2 was merged into `main` at `9bd6aee`; the repository is public. No v1.0.0 tag or GitHub release has been created.
+
+| Gate | Status | Evidence / exact remaining work |
+| --- | --- | --- |
+| C# WinForms, .NET Framework 4.8, ADO.NET, SQL Server, MDI, OOP, validation, CRUD and advanced reporting/receipts | PASS | Source and teacher mapping in `Docs/REQUIREMENTS_MATRIX.md`; Release build passed with 0 warnings/errors. |
+| Isolated automated regression | PASS | 76/76 on `FixStepsTests_20261214121623`; `Docs/TEST_RESULTS.md`. Production `FixStepsDB` was not reinitialized. |
+| Populated UI and high-DPI visual review | PASS | Actual running app at 150% scaling; `Docs/screenshots/12_overview_showcase.png` through `20_reports_showcase.png`. |
+| Live accessory checkout, saved receipt preview, repair balance settlement and paid delivery | PASS | Isolated database UI and read-only SQL checks in `Docs/TEST_RESULTS.md`. |
+| Entirely fresh customer → device → repair → payment → delivery UI journey | NOT TESTED | Final attempt stopped when a separate always-on-top SimpleTimer popup covered primary actions. Resume in disposable `FixStepsShowcase`; include invalid IMEI rejection and restart persistence. |
+| Inventory create, edit, delete through UI | NOT TESTED | Automated repository tests passed; complete manual UI acceptance in isolated database. |
+| Actual Microsoft Print to PDF output and readable file | NOT TESTED | Receipt and report print previews were observed, but no PDF output file was verified. |
+| Fresh setup on a second Windows computer | NOT TESTED | Copied Release EXE launched on this machine against existing LocalDB only. Test setup on another Windows PC before claiming portable release. |
+| Academic report and source submission ZIP | PASS | Seven-page `SecA_A16_141_110_Report.pdf` with genuine screenshots, vector relationship map and supplied member contributions; named `SecA_A16_141_110.zip` built and extraction/CRC checked outside the repository. |
+| Public v1.0.0 release | NOT TESTED | Wait for the remaining manual acceptance gates above. Review the final delivery PR, merge after acceptance, then create a versioned release and recheck its downloaded package. |
+
+The final submission ZIP and report are local handoff artifacts, outside this Git repository. Do not present untested gates as passed. Continue only with actual defects and acceptance checks; preserve existing database contents.
