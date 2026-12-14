@@ -1,6 +1,6 @@
 # CS-303 requirement-to-evidence matrix
 
-Source basis: `PROJECT_SPEC.md` and the supplied FixSteps roadmap. A separate teacher-issued rubric was not available for this review. “Code verified” means inspected in source; “test verified” means covered by the isolated SQL suite. Live evidence is identified separately.
+Source basis: the teacher's supplied `Docs/reference/teacher_rules.png`, `PROJECT_SPEC.md`, and the FixSteps roadmap. “Code verified” means inspected in source; “test verified” means covered by the isolated SQL suite. Live evidence is identified separately. The teacher assigned topic A16; no originality score or uniqueness approval is claimed.
 
 | Requirement | Implementation and source | Evidence | Status |
 | --- | --- | --- | --- |
@@ -15,9 +15,11 @@ Source basis: `PROJECT_SPEC.md` and the supplied FixSteps roadmap. A separate te
 | Device registration and IMEI | `BLL/DeviceService.cs`, `Helpers/Validator.cs` | Luhn, duplicate and persistence checks | Test verified |
 | Repair tracking and notifications | `BLL/RepairService.cs`, `DAL/RepairRepository.cs`, `OverviewRepository.cs` | Status, history, notification and rollback checks | Test verified |
 | Spare parts, accessories and stock | `InventoryService`, `InventoryRepository`, `BillingRepository.UseInRepair`; `InventoryForm` | Adjustment, low-stock, insufficient stock, retry and cancelled-job checks | Test and normal UI verified |
-| Billing and receipt printing | `BillingService`, `BillingRepository`, `ReceiptPrinter` | Totals, duplicate bill and receipt-line checks; live paid accessory receipt and preview | Database test, checkout and preview verified; PDF/physical output pending |
-| Sales reports | `Forms/PartB/ReportsForm.cs`, `BillingRepository.SalesList` | Normal-size report opened with live SQL data | UI opened; populated report and printed output pending |
+| Advanced feature: automated reporting / receipt generation | `ReportsForm`, `ReceiptPrinter`, `BillingService` | Live populated report and paid accessory/repair receipt previews | Implemented and preview verified; PDF/physical print output pending |
+| Billing and receipt printing | `BillingService`, `BillingRepository`, `ReceiptPrinter` | 76 isolated checks include settlement, paid delivery and duplicate rejection; live accessory sale, balance settlement, receipt reprint, and delivery | Database tests and core UI path verified; PDF/physical output pending |
+| Sales reports | `Forms/PartB/ReportsForm.cs`, `BillingRepository.SalesList` | Normal-size populated report and report print preview viewed | UI and preview verified; PDF/physical output pending |
 | Source code and SQL scripts | Solution, `Database/01_schema.sql`, `02_seed_data.sql`, `Initialize.ps1` | Tracked files present | Verified; submission ZIP pending |
-| Academic PDF report | Requested final deliverable | Student names and roll numbers awaiting verification | Pending |
+| Academic PDF report with screenshots and member contributions | Teacher's deliverable rule | Names and roll numbers supplied; individual contributions awaiting confirmation | Pending |
+| Named ZIP and live demonstration | Teacher's deliverable rule | Source and demo packaging in progress; live checkout and paid delivery observed | Pending final archive and demonstration gate |
 
 Optional portfolio polish includes the shared design system, dashboard cards, role-aware shell, and repository screenshots. These do not replace mandatory tests or the academic PDF.

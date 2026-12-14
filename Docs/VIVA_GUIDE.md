@@ -9,7 +9,7 @@ Open with: “FixSteps helps a mobile repair shop register a device, track repai
 3. Create a repair with estimate, advance, expected date and technician. Show the job number and intake print preview.
 4. Move the job through Diagnosing, In Repair and Ready for Pickup. Show `RepairStatusLog`, timeline and notification. Try an invalid transition.
 5. Adjust stock on an accessory or part; show the movement log and low-stock signal. Use a part on the active repair and confirm a retry with the same operation ID does not deduct again.
-6. Open repair billing. Show parts, labor, discount, advance, amount paid and balance. Save the bill, inspect receipt preview and reprint from history. Only mark Delivered once the bill is fully paid.
+6. Open repair billing. Show parts, labor, discount, advance, amount paid and balance. Save the bill, inspect receipt preview, collect the remaining balance from Receipt History, and reprint the updated receipt. Mark Delivered only after the balance reaches zero.
 7. Make a separate accessory sale. Open Reports and apply a date range. Explain that “Billed total” includes unpaid balances.
 8. Sign out; sign in as Technician and show that customer and billing writes are denied by `Access.Require`.
 
@@ -24,4 +24,4 @@ Open with: “FixSteps helps a mobile repair shop register a device, track repai
 - **Password security:** `Passwords.cs` uses salted PBKDF2-SHA256 hashes. Demo credentials in the seed are for fictional local test data only.
 - **Originality and reuse:** Explain the code and its limitations personally. The Microsoft reference-assembly package is a build dependency. Product references informed layout and workflows; they were not copied. AI assistance should be disclosed if university rules require it. See `THIRD_PARTY_NOTICES.md`.
 
-Do not claim that a printed sheet, high-DPI layout or full manual workflow passed unless it was checked live. The original teacher-issued rubric was not available separately from the project roadmap.
+Do not claim that a printed sheet, high-DPI layout or full manual workflow passed unless it was checked live. The teacher's supplied rules are preserved in `Docs/reference/teacher_rules.png`; explain the implemented automated reporting and receipt generation as the chosen advanced feature.

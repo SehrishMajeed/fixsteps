@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/.NET%20Framework-4.8-2563EB?style=flat-square" alt=".NET Framework 4.8" />
   <img src="https://img.shields.io/badge/C%23-7.3-18181B?style=flat-square" alt="C# 7.3" />
   <img src="https://img.shields.io/badge/SQL%20Server-LocalDB-16A34A?style=flat-square" alt="SQL Server LocalDB" />
-  <img src="https://img.shields.io/badge/Tests-70%2F70%20Passed-16A34A?style=flat-square" alt="70/70 Tests Passed" />
+  <img src="https://img.shields.io/badge/Tests-76%2F76%20Passed-16A34A?style=flat-square" alt="76/76 Tests Passed" />
 </p>
 
 ---
@@ -34,7 +34,7 @@ Mobile repair shops often track customer devices, 15-digit IMEIs, repair stages,
 - **Workflow & Audit Trail:** Enforced status state machine (`Received` → `Diagnosing` → `Waiting for Parts` → `In Repair` → `Ready for Pickup` → `Delivered` / `Cancelled` / `Unrepairable`), permanent `RepairStatusLog`, and automated in-app `Notifications` with 30-second polling.
 - **Automated Intake Printing:** Native `PrintDocument` + `PrintPreviewDialog` repair intake slip (`RepairSlip`).
 - **Inventory:** Product records, category filtering, stock adjustment log, repair part consumption, and low-stock signals.
-- **Billing:** Accessory checkout and repair bills with discounts, advances, balance checks, receipt preview and reprinting. Delivery requires a paid repair bill.
+- **Billing:** Accessory checkout and repair bills with discounts, advances, balance settlement, receipt preview and reprinting. Delivery requires a fully paid repair bill.
 - **Reports:** Date-filtered billed sales, receipt counts, average bill and low-stock summary. The sales total includes unpaid balances; it is not a cash-collected figure.
 
 ## Workflow Previews
@@ -109,7 +109,7 @@ flowchart LR
 5. **Launch the application:**
    Run `FixSteps/bin/Release/net48/FixSteps.exe`. Demo accounts (`admin`, `technician`, `counter`) use password `FixSteps!Demo26`.
 
-> **Verified Evidence (`Docs/TEST_RESULTS.md`):** Release build succeeded with **0 warnings, 0 errors**; **70 / 70** unit and isolated SQL integration checks passed on 13 December 2026. Part B printing and full manual workflow are still awaiting acceptance testing.
+> **Verified Evidence (`Docs/TEST_RESULTS.md`):** Release build succeeded with **0 warnings, 0 errors**; **76 / 76** unit and isolated SQL integration checks passed. A live isolated accessory sale, repair balance settlement, receipt reprint preview and paid delivery were observed. PDF/physical printing and fresh setup on another Windows machine remain unverified.
 
 ## Project Structure
 
@@ -129,4 +129,4 @@ flowchart LR
 
 ## Evidence, attribution and limitations
 
-The screenshots above are genuine captures from the running Windows application. The Part B captures use fictional records in an isolated SQL test database. A paid accessory checkout, receipt preview and saved-receipt reprint preview were verified; physical/PDF print output, a full manual customer-to-delivery journey, high-DPI layout, and fresh setup on another Windows machine remain unverified. See `Docs/REQUIREMENTS_MATRIX.md` for requirement evidence, `THIRD_PARTY_NOTICES.md` for dependency and design attribution, and `TASKS.md` for open release gates. Git commits record repository activity; they do not establish individual contribution percentages or prove that no external assistance was used.
+The screenshots above are genuine captures from the running Windows application. The Part B captures use fictional records in an isolated SQL test database. A paid accessory checkout, receipt reprint preview, repair balance settlement and subsequent delivery were verified; physical/PDF print output, a new customer-to-delivery journey entirely through the UI, high-DPI layout, and fresh setup on another Windows machine remain unverified. Balance collection updates the original receipt's cumulative amount using its recorded payment method; separate payment event history is not implemented. See `Docs/REQUIREMENTS_MATRIX.md` for requirement evidence, `THIRD_PARTY_NOTICES.md` for dependency and design attribution, and `TASKS.md` for open release gates. Git commits record repository activity; they do not establish individual contribution percentages or prove that no external assistance was used.

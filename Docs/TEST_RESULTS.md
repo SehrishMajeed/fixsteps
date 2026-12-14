@@ -1,5 +1,11 @@
 # Validation evidence — 13 December 2026
 
+## Final payment and delivery checkpoint — 14 December 2026
+- Release build passed with 0 warnings and 0 errors. `Tests/Run-Integration.ps1` passed **76/76** unit and isolated SQL integration checks on `FixStepsTests_20261213232328`; production `FixStepsDB` was untouched.
+- The added checks cover a partially paid repair's delivery rejection, technician settlement denial, counter balance collection, persisted settlement, duplicate settlement rejection, and successful delivery after payment.
+- In the running app against isolated database `FixStepsTests_20261213230557`, receipt `RCP-2026-0002` showed Rs. 3,500.00 due. The admin confirmed collection using its recorded Cash method; the refreshed history and receipt preview showed zero balance. A read-only SQL check confirmed total Rs. 4,500.00, advance Rs. 500.00, paid Rs. 4,000.00, zero balance. The same repair was then changed from Ready for Pickup to Delivered in the UI, with a required handoff remark and completed progress timeline.
+- This was an existing fictional test customer/repair, so it does not establish a new end-to-end intake through every UI form. PDF/physical print output, high-DPI review and fresh setup on another Windows machine remain unverified.
+
 ## Product and originality checkpoint — 13 December 2026
 - Current Release build passed with 0 warnings and 0 errors after billing and UI corrections.
 - `Tests/Run-Integration.ps1` passed 70/70 checks on a newly initialized isolated LocalDB database. The added check rejects billing for a cancelled repair.

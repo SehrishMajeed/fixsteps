@@ -8,15 +8,18 @@
 - [x] Redesign shared WinForms design system (`Theme.cs`, `BaseForm`, `EditDialog`, `MainMDIForm`, `StatCard`, `EmptyStatePanel`, `StatusBadge`, `RepairTimeline`, `SearchTextBox`, symbol-only `fixsteps.ico`).
 - [x] Visual verification at normal and maximized window sizes across Login, Dashboard, Customers, Devices, Repairs, and Notifications.
 - [x] Part B implementation added on `feature/part-b`: inventory, stock transactions, billing, receipt preview, sales reports, and shell integration via `IPartBModule`.
-- [x] Release build: 0 warnings, 0 errors; isolated SQL integration suite: 70/70 passing on 13 December 2026. See `Docs/TEST_RESULTS.md`.
+- [x] Release build: 0 warnings, 0 errors; isolated SQL integration suite: 76/76 passing after balance-settlement fix. See `Docs/TEST_RESULTS.md`.
 - [x] Inspect rebuilt Dashboard, Inventory, Sales, Receipt History, Reports and report print preview at current desktop size; correct observed headings, checkout actions and billed-sales wording. Capture genuine Part B screenshots from an isolated SQL database.
-- [x] Add requirement evidence matrix, attribution review and viva guide. Original teacher brief and verified teammate contribution details remain unavailable.
-- [x] Push `feature/part-b` to draft PR #2 (`9b90d52`); copied Release EXE launched, signed in against existing LocalDB, and opened Dashboard. Demo ZIP assembled and file-checked outside the repository.
+- [x] Add requirement evidence matrix, attribution review and viva guide. The teacher's rules image is preserved; verified teammate contribution details remain unavailable.
+- [x] Push `feature/part-b` to draft PR #2; copied Release EXE launched, signed in against existing LocalDB, and opened Dashboard. Demo ZIP assembled and file-checked outside the repository.
 - [ ] Visually verify receipt print preview and all Part B screens at high DPI. The final checkout totals layout and genuine inventory, checkout, receipt-history and report screenshots were verified at current desktop size.
 - [ ] Complete manual customer → repair → payment → delivery, inventory CRUD and actual printing checks with a real printer or PDF print target. Automated coverage and preview do not establish physical/PDF printing success.
 - [ ] Review billing edge cases, reporting definitions, and existing database compatibility before release. Do not reinitialize a populated database.
 - [x] Add genuine Part B screenshots to the existing README. Architecture, setup, contribution limitations, and viva guide are documented.
 - [x] Complete one live accessory checkout on an isolated database; confirm the paid receipt preview, saved-receipt reprint preview, and stock decrement in SQL. Actual PDF/physical printing remains unverified.
+- [x] Verify remaining repair balance collection and paid delivery in the running app against an isolated database; confirm zero balance in SQL and completed repair timeline.
 - [ ] Verify fresh database setup and printing; the copied Windows demo launch works against this machine's existing LocalDB, while another Windows computer remains untested.
-- [ ] Obtain verified student names, roll numbers, section, contribution details, and teacher brief if separate. Then generate and inspect the academic PDF and named source ZIP.
-- [ ] Check PR #2 mergeability after GitHub finishes its merge-status check, review and merge only after acceptance gates; tag v1.0.0 only after verification. GitHub UI shows a draft PR with 0 checks and no reviews; its evidence comment was updated to 70/70.
+- [x] Generate and inspect a draft academic PDF with genuine screenshots and the supplied student names and roll numbers. The teacher's rules image is saved in `Docs/reference/teacher_rules.png`.
+- [x] Assemble and integrity-check an 80-entry preview source ZIP containing the Visual Studio solution, SQL setup, genuine screenshots, teacher rules and draft PDF.
+- [ ] Confirm section A and each student's actual contribution, then finalize the PDF and correctly named source ZIP. The draft explicitly marks these as unverified.
+- [ ] Review and merge PR #2 only after acceptance gates; tag v1.0.0 only after verification. GitHub UI last showed a draft PR with 0 checks and no reviews; update its evidence comment to 76/76 after pushing the payment fix.
