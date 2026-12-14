@@ -15,7 +15,7 @@ namespace FixSteps.Forms.PartA
         private readonly UserSession _user;
         private readonly DeviceService _service;
         private readonly DataGridView _grid = Theme.Grid();
-        private readonly SearchTextBox _search = new SearchTextBox { Placeholder = "Search devices by IMEI, brand, model, or owner…" };
+        private readonly SearchTextBox _search = new SearchTextBox { Placeholder = "Search IMEI, model, or customer…" };
         private readonly EmptyStatePanel _empty;
         private readonly Button _editBtn;
         private readonly Button _deleteBtn;

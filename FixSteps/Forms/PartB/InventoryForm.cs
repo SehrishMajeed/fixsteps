@@ -137,7 +137,7 @@ namespace FixSteps.Forms.PartB
                 int catId = _category.SelectedValue is int ? (int)_category.SelectedValue : 0;
                 var rows = _service.Products(_search.Text, catId == 0 ? (int?)null : catId, _lowOnly.Checked);
                 _grid.DataSource = rows;
-                foreach (var h in new[] { "ProductID", "CategoryID", "SupplierID" })
+                foreach (var h in new[] { "ProductID", "CategoryID", "SupplierID", "Supplier" })
                     if (_grid.Columns[h] != null) _grid.Columns[h].Visible = false;
                 foreach (var dec in new[] { "CostPrice", "SalePrice" })
                     if (_grid.Columns[dec] != null) _grid.Columns[dec].DefaultCellStyle.Format = "N2";
@@ -148,6 +148,18 @@ namespace FixSteps.Forms.PartB
                     new { Column = "ReorderLevel", Title = "Reorder at" } })
                     if (_grid.Columns[label.Column] != null) _grid.Columns[label.Column].HeaderText = label.Title;
                 if (_grid.Columns["StockStatus"] != null) _grid.Columns["StockStatus"].HeaderText = "Status";
+
+                // Give the product name room before secondary identifiers and amounts.
+                foreach (var width in new[] {
+                    new { Column = "SKU", Weight = 105f },
+                    new { Column = "Name", Weight = 185f },
+                    new { Column = "Category", Weight = 85f },
+                    new { Column = "CostPrice", Weight = 90f },
+                    new { Column = "SalePrice", Weight = 90f },
+                    new { Column = "QtyInStock", Weight = 90f },
+                    new { Column = "ReorderLevel", Weight = 95f },
+                    new { Column = "StockStatus", Weight = 130f } })
+                    if (_grid.Columns[width.Column] != null) _grid.Columns[width.Column].FillWeight = width.Weight;
 
                 _empty.Visible = rows.Rows.Count == 0;
                 if (_empty.Visible) _empty.BringToFront();

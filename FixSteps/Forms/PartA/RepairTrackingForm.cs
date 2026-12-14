@@ -18,7 +18,7 @@ namespace FixSteps.Forms.PartA
         private readonly SearchTextBox _search = new SearchTextBox { Width = 200, Placeholder = "Search job #, customer, IMEI…" };
         private readonly ComboBox _status = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 135, AccessibleName = "Filter by status" };
         private readonly ComboBox _technician = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 135, DisplayMember = "FullName", ValueMember = "UserID", AccessibleName = "Filter by technician" };
-        private readonly DateTimePicker _since = new DateTimePicker { Format = DateTimePickerFormat.Custom, CustomFormat = "dd-MMM-yyyy", ShowCheckBox = true, Checked = false, Width = 132, AccessibleName = "Received on or after" };
+        private readonly DateTimePicker _since = new DateTimePicker { Format = DateTimePickerFormat.Custom, CustomFormat = "dd-MMM-yyyy", ShowCheckBox = true, Checked = false, Width = 152, AccessibleName = "Received on or after" };
         private readonly MonthCalendar _calendar = new MonthCalendar { MaxSelectionCount = 1, Visible = false };
         private readonly EmptyStatePanel _empty;
         private readonly Button _detailsBtn;
@@ -196,7 +196,7 @@ namespace FixSteps.Forms.PartA
             _service = service;
             _id = id;
             Text = "Repair details";
-            Size = new Size(1080, 780);
+            Size = new Size(1040, 680);
 
             var printBtn = Theme.Button("Print intake slip", () => Run(() => RepairSlip.Preview(this, _job)), ButtonVariant.Primary);
             var header = Heading("Repair details", "Progress, intake information, and permanent audit history", printBtn);

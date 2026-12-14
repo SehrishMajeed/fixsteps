@@ -186,6 +186,10 @@ namespace FixSteps.Forms.PartB
             if (_cartGrid.Columns["ProductID"] != null) _cartGrid.Columns["ProductID"].Visible = false;
             if (_cartGrid.Columns["UnitPrice"] != null) _cartGrid.Columns["UnitPrice"].HeaderText = "Unit price (Rs.)";
             if (_cartGrid.Columns["LineTotal"] != null) _cartGrid.Columns["LineTotal"].HeaderText = "Line total (Rs.)";
+            if (_cartGrid.Columns["Name"] != null) _cartGrid.Columns["Name"].FillWeight = 230;
+            if (_cartGrid.Columns["Qty"] != null) _cartGrid.Columns["Qty"].FillWeight = 55;
+            if (_cartGrid.Columns["UnitPrice"] != null) _cartGrid.Columns["UnitPrice"].FillWeight = 105;
+            if (_cartGrid.Columns["LineTotal"] != null) _cartGrid.Columns["LineTotal"].FillWeight = 105;
             UpdateTotals();
         }
 
