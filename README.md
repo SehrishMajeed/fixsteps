@@ -6,9 +6,11 @@
 
 <p align="center"><strong>From broken to fixed.</strong></p>
 
-FixSteps is a Windows desktop application for mobile repair shops. It connects customers, devices, repair work, stock, payments and receipts in one workspace, from intake through collection.
+FixSteps is a Windows desktop application for mobile repair shops. It brings customer and device records, repair jobs, inventory, billing and receipts into one workspace.
 
-![FixSteps dashboard with fictional showcase data](Docs/screenshots/12_overview_showcase.png)
+<p align="center">
+  <img src="Docs/screenshots/12_overview_showcase.png" alt="FixSteps dashboard showing fictional repair and inventory records" width="100%" />
+</p>
 
 ## What it does
 
@@ -25,21 +27,22 @@ All records in the screenshots are fictional showcase data.
 
 | Customer and device records | Repair tracking |
 | --- | --- |
-| ![Customer records](Docs/screenshots/13_customers_showcase.png) | ![Repair tracking](Docs/screenshots/15_repairs_showcase.png) |
+| <img src="Docs/screenshots/13_customers_showcase.png" alt="Customer records" width="100%" /> | <img src="Docs/screenshots/15_repairs_showcase.png" alt="Repair tracking" width="100%" /> |
 
-| Inventory | Checkout and receipt |
+| Inventory | Checkout |
 | --- | --- |
-| ![Inventory](Docs/screenshots/17_inventory_showcase.png) | ![Checkout](Docs/screenshots/18_checkout_showcase.png) |
+| <img src="Docs/screenshots/17_inventory_showcase.png" alt="Inventory and stock" width="100%" /> | <img src="Docs/screenshots/18_checkout_showcase.png" alt="Accessory checkout" width="100%" /> |
 
 | Receipt preview | Reports |
 | --- | --- |
-| ![Receipt preview](Docs/screenshots/10_receipt_preview.png) | ![Sales and stock reports](Docs/screenshots/20_reports_showcase.png) |
+| <img src="Docs/screenshots/10_receipt_preview.png" alt="Saved receipt print preview" width="100%" /> | <img src="Docs/screenshots/20_reports_showcase.png" alt="Sales and stock reports" width="100%" /> |
 
 ## Architecture
 
 Forms call business services; services validate requests and apply workflow rules; repositories issue parameterized ADO.NET commands to SQL Server.
 
 ```mermaid
+%%{init: {'theme': 'neutral'}}%%
 flowchart LR
     UI["Windows Forms"] --> Services["Business services"]
     Services --> Repos["ADO.NET repositories"]
@@ -51,6 +54,7 @@ flowchart LR
 The schema contains 14 tables: customers, devices, repairs, users, status history, notifications, inventory categories and suppliers, products, repair parts, sales, sale items, stock history and a job-number counter. Foreign keys preserve ownership and related records; checks and unique indexes protect identifiers, totals, stock quantities and repair billing.
 
 ```mermaid
+%%{init: {'theme': 'neutral'}}%%
 erDiagram
     CUSTOMERS ||--o{ DEVICES : owns
     CUSTOMERS ||--o{ REPAIR_JOBS : requests
@@ -86,11 +90,16 @@ Each repair can have at most one repair bill; accessory sales are separate. Devi
 
 **Prerequisites:** Windows 10 or 11, .NET Framework 4.8, SQL Server Express LocalDB, and PowerShell 5.1 or later. To build from source, also install Visual Studio with .NET desktop development and the .NET Framework 4.8 targeting pack.
 
-1. Clone the repository and start LocalDB:
+Download the [source archive](https://github.com/SehrishMajeed/fixsteps/archive/refs/heads/main.zip) or clone the repository:
+
+```powershell
+git clone https://github.com/SehrishMajeed/fixsteps.git
+cd fixsteps
+```
+
+1. Start LocalDB:
 
    ```powershell
-   git clone https://github.com/SehrishMajeed/fixsteps.git
-   cd fixsteps
    SqlLocalDB start MSSQLLocalDB
    ```
 
@@ -114,11 +123,11 @@ These are build and automated-test results, not a claim that every end-to-end UI
 
 ## Project context and documentation
 
-FixSteps is a CS-303 semester project. The academic report and student identifiers are kept outside this public repository.
+Developed as a semester project for Advanced Programming Techniques.
 
 - [Requirements and evidence matrix](Docs/REQUIREMENTS_MATRIX.md)
 - [Test results and acceptance limits](Docs/TEST_RESULTS.md)
 - [Third-party notices and attribution](THIRD_PARTY_NOTICES.md)
-- [Viva guide](Docs/VIVA_GUIDE.md)
+- [Windows installation](Docs/WINDOWS_INSTALLATION.md)
 - [Database schema](Database/01_schema.sql)
 - [Local database initialization](Database/Initialize.ps1)

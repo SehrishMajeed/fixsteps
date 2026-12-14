@@ -11,6 +11,5 @@ Evidence labels distinguish source inspection, automated checks and live applica
 | Billing and receipts | Accessory and repair sales, saved receipt data, balance settlement and native print preview | Automated billing/settlement checks passed; live receipt preview and reprint observed; PDF/physical output remains unverified |
 | Reporting | Date-filtered sales and low-stock information | Populated report and print preview observed; exported print output remains unverified |
 | Data safety | Foreign keys, checks, unique indexes, parameterized SQL and transactions | Isolated integration checks passed; application database initialization refuses to overwrite an existing `FixStepsDB` |
-| Academic deliverables | Course report and source archive | Private nine-page report is included in the extracted 91-entry archive. Report contribution and instructor statements are present but have not been independently corroborated |
 
 Latest automated evidence and remaining manual checks are recorded in [TEST_RESULTS.md](TEST_RESULTS.md). See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) for attribution and provenance limits.
