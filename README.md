@@ -1,144 +1,124 @@
 <p align="center">
-  <img src="FixSteps/Resources/fixsteps.ico" alt="FixSteps Logo" width="64" height="64" />
+  <img src="FixSteps/Resources/fixsteps.ico" alt="FixSteps logo" width="64" height="64" />
 </p>
 
 <h1 align="center">FixSteps</h1>
 
-<p align="center">
-  <strong>From broken to fixed.</strong><br/>
-  A native Windows Forms desktop application for mobile repair shops — built with C# 7.3, .NET Framework 4.8, SQL Server, and ADO.NET.
-</p>
+<p align="center"><strong>From broken to fixed.</strong></p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/.NET%20Framework-4.8-2563EB?style=flat-square" alt=".NET Framework 4.8" />
-  <img src="https://img.shields.io/badge/C%23-7.3-18181B?style=flat-square" alt="C# 7.3" />
-  <img src="https://img.shields.io/badge/SQL%20Server-LocalDB-16A34A?style=flat-square" alt="SQL Server LocalDB" />
-  <img src="https://img.shields.io/badge/Tests-76%2F76%20Passed-16A34A?style=flat-square" alt="76/76 Tests Passed" />
-</p>
+FixSteps is a Windows desktop application for mobile repair shops. It connects customers, devices, repair work, stock, payments and receipts in one workspace, from intake through collection.
 
----
+![FixSteps dashboard with fictional showcase data](Docs/screenshots/12_overview_showcase.png)
 
-![FixSteps Shop Overview](Docs/screenshots/12_overview_showcase.png)
+## What it does
 
-## Why FixSteps
+- Keep customer records and register devices with unique, validated IMEIs.
+- Create repair jobs, assign technicians and follow repairs through recorded status changes.
+- Track inventory, adjust stock and record parts used on repairs.
+- Create accessory and repair bills, collect balances and review saved receipts.
+- Review repair activity, sales totals and low-stock items.
+- Separate staff permissions for administration, counter work and technical work.
 
-Mobile repair shops often track customer devices, 15-digit IMEIs, repair stages, and handoffs on paper or disconnected spreadsheets. **FixSteps** replaces that friction with a fast, role-aware Windows desktop workspace where counter staff, technicians, and administrators track every device from intake to collection.
+All records in the screenshots are fictional showcase data.
 
-## Implemented Workflows
+## Selected workflows
 
-- **Role-Based Authentication:** Salted PBKDF2-SHA256 login (`Admin`, `Counter`, `Technician`) with role-gated actions (`Access.Require`).
-- **Live Shop Overview:** Real-time SQL Server KPI cards (`Received today`, `In repair`, `Ready for pickup`, `Delivered this month`, `Low-stock items`) and recent repairs grid.
-- **Customer Management:** Full CRUD, debounced search, Pakistani mobile normalization (`+923XXXXXXXXX`), `MaskedTextBox` input, and foreign-key delete protection.
-- **Device Registry:** 15-digit IMEI validation (Regex + Luhn checksum), duplicate IMEI prevention, and customer ownership binding.
-- **Repair Intake & Tracking:** Sequential job numbers (`FS-R-YYYY-XXXX`), technician assignment, estimate/advance/expected-date validation, `MonthCalendar` + `DateTimePicker` filtering, and optimistic concurrency (`RowVersion`).
-- **Workflow & Audit Trail:** Enforced status state machine (`Received` → `Diagnosing` → `Waiting for Parts` → `In Repair` → `Ready for Pickup` → `Delivered` / `Cancelled` / `Unrepairable`), permanent `RepairStatusLog`, and automated in-app `Notifications` with 30-second polling.
-- **Automated Intake Printing:** Native `PrintDocument` + `PrintPreviewDialog` repair intake slip (`RepairSlip`).
-- **Inventory:** Product records, category filtering, stock adjustment log, repair part consumption, and low-stock signals.
-- **Billing:** Accessory checkout and repair bills with discounts, advances, balance settlement, receipt preview and reprinting. Delivery requires a fully paid repair bill.
-- **Reports:** Date-filtered billed sales, receipt counts, average bill and low-stock summary. The sales total includes unpaid balances; it is not a cash-collected figure.
+| Customer and device records | Repair tracking |
+| --- | --- |
+| ![Customer records](Docs/screenshots/13_customers_showcase.png) | ![Repair tracking](Docs/screenshots/15_repairs_showcase.png) |
 
-## Workflow Previews
-
-| Sign In | Customers |
-| :---: | :---: |
-| ![Login](Docs/screenshots/01_login.png) | ![Customers](Docs/screenshots/13_customers_showcase.png) |
-
-| Devices | Repair Workspace |
-| :---: | :---: |
-| ![Devices](Docs/screenshots/14_devices_showcase.png) | ![Repairs](Docs/screenshots/15_repairs_showcase.png) |
-
-| Notifications |
-| :---: |
-| ![Notifications](Docs/screenshots/07_notifications.png) |
-
-| Inventory | Checkout |
-| :---: | :---: |
+| Inventory | Checkout and receipt |
+| --- | --- |
 | ![Inventory](Docs/screenshots/17_inventory_showcase.png) | ![Checkout](Docs/screenshots/18_checkout_showcase.png) |
 
-| Reports | Receipt History |
-| :---: | :---: |
-| ![Reports](Docs/screenshots/20_reports_showcase.png) | ![Receipt History](Docs/screenshots/19_receipt_history_showcase.png) |
+| Receipt preview | Reports |
+| --- | --- |
+| ![Receipt preview](Docs/screenshots/10_receipt_preview.png) | ![Sales and stock reports](Docs/screenshots/20_reports_showcase.png) |
 
-![Genuine paid accessory receipt print preview](Docs/screenshots/10_receipt_preview.png)
+## Architecture
 
-## Architecture & Design System
-
-FixSteps follows a strict 3-layer architecture (**Forms → BLL → DAL → SQL Server**) with no SQL in presentation forms and parameterized ADO.NET (`SqlConnection`, `SqlCommand`, `SqlDataAdapter`, `SqlDataReader`, `DataTable`) throughout.
+Forms call business services; services validate requests and apply workflow rules; repositories issue parameterized ADO.NET commands to SQL Server.
 
 ```mermaid
 flowchart LR
-    UI["WinForms UI<br/>(MDI shell and feature screens)"] --> BLL["Business Logic Layer<br/>(Auth, Customer, Device, Repair, Inventory, Billing)"]
-    BLL --> DAL["Data Access Layer<br/>(Parameterized ADO.NET Repositories)"]
-    DAL --> DB[("SQL Server / LocalDB<br/>FixStepsDB")]
-    BLL -. "IPartBModule" .-> Commerce["Inventory, Billing & Reports"]
+    UI["Windows Forms"] --> Services["Business services"]
+    Services --> Repos["ADO.NET repositories"]
+    Repos --> DB[("SQL Server LocalDB")]
 ```
 
-- **Shared Design System (`FixSteps/Helpers/Theme.cs`):** Cohesive Linear/Stripe/Fluent-inspired tokens (`#F8FAFC` background, `#FFFFFF` surface, `#2563EB` primary, `#18181B` text, `#64748B` secondary, `#E4E4E7` border, `Segoe UI` typography, 4–32px spacing scale).
-- **Reusable Custom Controls (`FixSteps/Controls/`):** `StatCard`, `EmptyStatePanel`, `StatusBadge`, `RepairTimeline`, `SearchTextBox`, and `MainMDIForm.NavItem`.
+## Database design
 
-## CS-303 Course & Lab Alignment
+The schema contains 14 tables: customers, devices, repairs, users, status history, notifications, inventory categories and suppliers, products, repair parts, sales, sale items, stock history and a job-number counter. Foreign keys preserve ownership and related records; checks and unique indexes protect identifiers, totals, stock quantities and repair billing.
 
-| Concept | Implementation |
-| :--- | :--- |
-| MDI, `MenuStrip`, `ToolStrip`, `StatusStrip` | `MainMDIForm` (`IsMdiContainer`, `MenuStrip`, `StatusStrip`), `RepairDetailsForm` (`ToolStrip`) |
-| `DateTimePicker` & `MonthCalendar` | `RepairJobForm` (`DateTimePicker`), `RepairTrackingForm` (`DateTimePicker` + toggleable `MonthCalendar`) |
-| `MaskedTextBox` | `CustomerEditForm` (`EditDialog.MaskedField` with `0000-0000000` mask) |
-| `ListView` & `ImageList` | `NotificationsForm` (`ListView` Details view + `ImageList` status indicators) |
-| `ProgressBar` & `Timer` | `RepairDetailsForm` (`ProgressBar`), `MainMDIForm` (30s `Timer`), `SearchTextBox` (260ms debounce `Timer`) |
-| `TabControl` & Custom Controls | `RepairDetailsForm` (`TabControl`), `StatusBadge`, `RepairTimeline`, `StatCard`, `EmptyStatePanel` |
-| OOP, LINQ, Regex, Exception Handling, ADO.NET | `BLL/*`, `DAL/*`, `Validator.cs`, `Errors.cs`, `Passwords.cs` |
+```mermaid
+erDiagram
+    CUSTOMERS ||--o{ DEVICES : owns
+    CUSTOMERS ||--o{ REPAIR_JOBS : requests
+    DEVICES ||--o{ REPAIR_JOBS : serviced_by
+    USERS o|--o{ REPAIR_JOBS : assigned_to
+    REPAIR_JOBS ||--o{ REPAIR_STATUS_LOG : records
+    REPAIR_JOBS ||--o{ NOTIFICATIONS : generates
+    USERS o|--o{ REPAIR_STATUS_LOG : changes
+    CATEGORIES ||--o{ PRODUCTS : groups
+    SUPPLIERS o|--o{ PRODUCTS : supplies
+    REPAIR_JOBS ||--o{ REPAIR_PARTS : uses
+    PRODUCTS ||--o{ REPAIR_PARTS : consumed_as
+    CUSTOMERS o|--o{ SALES : billed_to
+    REPAIR_JOBS o|--o| SALES : may_have_repair_bill
+    USERS o|--o{ SALES : records
+    SALES ||--o{ SALE_ITEMS : contains
+    PRODUCTS ||--o{ SALE_ITEMS : sold_as
+    PRODUCTS ||--o{ STOCK_LOG : movement_history
+    USERS o|--o{ STOCK_LOG : records
+```
 
-## Setup & Verification
+Each repair can have at most one repair bill; accessory sales are separate. Device/customer ownership is constrained by a composite foreign key. `JobNumberCounters` is an independent support table.
 
-### Windows prerequisites
+## Engineering highlights
 
-- Windows 10 or 11
-- .NET Framework 4.8 Developer Pack / Targeting Pack
-- SQL Server LocalDB (`MSSQLLocalDB`)
-- PowerShell 5.1 or newer
-- Visual Studio 2019 or newer, or the .NET SDK with MSBuild
+- C# 7.3, Windows Forms and .NET Framework 4.8, organized into presentation, business and data-access layers.
+- SQL transactions keep related repair, stock and billing changes consistent.
+- Parameterized SQL, role checks, salted PBKDF2-SHA256 password hashes, input validation and database constraints.
+- IMEI format and Luhn validation; optimistic concurrency for repair status changes.
+- Native Windows print preview for intake slips and receipts.
 
-1. **Start SQL Server LocalDB:**
+## Windows setup
+
+**Prerequisites:** Windows 10 or 11, .NET Framework 4.8, SQL Server Express LocalDB, and PowerShell 5.1 or later. To build from source, also install Visual Studio with .NET desktop development and the .NET Framework 4.8 targeting pack.
+
+1. Clone the repository and start LocalDB:
+
    ```powershell
+   git clone https://github.com/SehrishMajeed/fixsteps.git
+   cd fixsteps
    SqlLocalDB start MSSQLLocalDB
    ```
-2. **Initialize the database** (refuses to overwrite an existing `FixStepsDB`):
+
+2. Initialize the local database with the fictional seed records:
+
    ```powershell
-   powershell -ExecutionPolicy Bypass -File Database/Initialize.ps1
+   powershell -ExecutionPolicy Bypass -File Database\Initialize.ps1
    ```
-3. **Build in Release mode:**
-   ```powershell
-   dotnet build FixSteps.sln -c Release
-   ```
-4. **Run all unit & SQL integration tests** (uses an isolated `FixStepsTests_*` database):
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File Tests/Run-Integration.ps1
-   ```
-5. **Launch the application:**
-   Run `FixSteps/bin/Release/net48/FixSteps.exe`.
 
-The seed data provides fictional demonstration accounts (`admin`, `technician`, `counter`) for local evaluation. Change or remove demonstration credentials before using real customer data.
+   The script stops if `FixStepsDB` already exists; it does not overwrite existing data.
 
-> **Verified Evidence ([Docs/TEST_RESULTS.md](Docs/TEST_RESULTS.md)):** Release build succeeded with **0 warnings, 0 errors**; **76 / 76** unit and isolated SQL integration checks passed on `FixStepsTests_20261214171544`. Automated coverage verifies customer/device/repair persistence, inventory CRUD and stock adjustments, receipt persistence, balance settlement and paid delivery. PDF/physical printing and fresh setup on another Windows machine remain acceptance gates.
+3. Open `FixSteps.sln` in Visual Studio, build the `Release` configuration, then run `FixSteps\bin\Release\net48\FixSteps.exe`.
 
-## Project Structure
+The seed file defines demonstration accounts for local evaluation. Change or remove these accounts before using real shop data.
 
-```text
-├── Database/           # 01_schema.sql, 02_seed_data.sql, Initialize.ps1
-├── Docs/               # Test evidence, requirements matrix, screenshots/
-├── FixSteps/
-│   ├── BLL/            # Services, Access control, RepairWorkflow, IPartBModule
-│   ├── Controls/       # StatCard, EmptyStatePanel, StatusBadge, RepairTimeline, SearchTextBox
-│   ├── DAL/            # DbHelper + parameterized ADO.NET repositories
-│   ├── Forms/          # Shared shell and feature screens
-│   ├── Helpers/        # Theme, Validator, Passwords, Errors, print helpers
-│   ├── Models/         # Entities & UserSession
-│   └── Resources/      # fixsteps.ico
-└── Tests/              # Unit & SQL integration suite (Run-Integration.ps1)
-```
+## Automated verification
 
-## Evidence and limitations
+The latest recorded Release build completed with **0 warnings and 0 errors**. The isolated LocalDB unit and integration suite passed **76/76 checks** on `FixStepsTests_20261214171544`. Coverage includes customer/device operations, repair workflow and persistence, inventory and stock changes, billing, balance settlement and paid-delivery rules.
 
-The screenshots above are genuine captures from the running Windows application. Populated showcases use fictional records in a separate SQL database. Balance collection updates the original receipt's cumulative amount using its recorded payment method; separate payment-event history is not implemented.
+These are build and automated-test results, not a claim that every end-to-end UI path or physical/PDF print output was manually verified. See the [test record](Docs/TEST_RESULTS.md) for what was and was not checked.
 
-See [Docs/REQUIREMENTS_MATRIX.md](Docs/REQUIREMENTS_MATRIX.md) for requirement evidence, [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for dependency and design attribution, and [TASKS.md](TASKS.md) for outstanding acceptance gates. Git commit history records repository activity only; it does not establish individual contribution percentages or certify independent authorship.
+## Project context and documentation
+
+FixSteps is a CS-303 semester project. The academic report and student identifiers are kept outside this public repository.
+
+- [Requirements and evidence matrix](Docs/REQUIREMENTS_MATRIX.md)
+- [Test results and acceptance limits](Docs/TEST_RESULTS.md)
+- [Third-party notices and attribution](THIRD_PARTY_NOTICES.md)
+- [Viva guide](Docs/VIVA_GUIDE.md)
+- [Database schema](Database/01_schema.sql)
+- [Local database initialization](Database/Initialize.ps1)

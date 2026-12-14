@@ -3,7 +3,7 @@
 - Presentation calls BLL services; BLL calls DAL. No SQL in forms. No ORM.
 - Parameterize user input. Keep connection configuration in App.config. Never commit credentials.
 - Preserve data. Schema initialization must refuse an existing database; migrations are additive and reviewed.
-- Part A owns customers, devices, repairs, history, notifications and shell. Part B owns inventory, billing and reports.
+- Keep customer, repair, inventory, billing and reporting workflows integrated through the shared application shell and service boundaries.
 - Keep Part B code and evidence genuine. Delivery requires a paid repair bill.
 - Use the specified blue/neutral design tokens, Segoe UI, native controls, Dock/Anchor and accessible labels.
 - Build and run relevant tests before milestone commits. Record actual evidence in Docs/TEST_RESULTS.md.
