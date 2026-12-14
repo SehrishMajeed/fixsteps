@@ -18,7 +18,7 @@ namespace FixSteps.Forms.PartA
         private readonly SearchTextBox _search = new SearchTextBox { Width = 200, Placeholder = "Search job #, customer, IMEI…" };
         private readonly ComboBox _status = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 135, AccessibleName = "Filter by status" };
         private readonly ComboBox _technician = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 135, DisplayMember = "FullName", ValueMember = "UserID", AccessibleName = "Filter by technician" };
-        private readonly DateTimePicker _since = new DateTimePicker { Format = DateTimePickerFormat.Custom, CustomFormat = "dd-MMM-yyyy", ShowCheckBox = true, Checked = false, Width = 132, AccessibleName = "Received on or after" };
+        private readonly DateTimePicker _since = new DateTimePicker { Format = DateTimePickerFormat.Custom, CustomFormat = "dd-MMM-yyyy", ShowCheckBox = true, Checked = false, Width = 152, AccessibleName = "Received on or after" };
         private readonly MonthCalendar _calendar = new MonthCalendar { MaxSelectionCount = 1, Visible = false };
         private readonly EmptyStatePanel _empty;
         private readonly Button _detailsBtn;
@@ -168,7 +168,7 @@ namespace FixSteps.Forms.PartA
             {
                 if (_grid.CurrentRow == null) throw new ValidationException("JobID", "Select a repair first.");
                 int id = (int)((DataRowView)_grid.CurrentRow.DataBoundItem)["JobID"];
-                using (var dialog = new RepairDetailsForm(_service, id))
+                using (var dialog = new RepairDetailsForm(_user, _service, id))
                     dialog.ShowDialog(this);
                 LoadRecords();
             });
@@ -177,6 +177,7 @@ namespace FixSteps.Forms.PartA
 
     public sealed class RepairDetailsForm : BaseForm
     {
+        private readonly UserSession _user;
         private readonly RepairService _service;
         private readonly int _id;
         private DataRow _job;
@@ -189,12 +190,13 @@ namespace FixSteps.Forms.PartA
         private readonly ComboBox _next = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 170, AccessibleName = "Next repair status" };
         private readonly TextBox _remarks = new TextBox { Width = 300, MaxLength = 200, BorderStyle = BorderStyle.FixedSingle, AccessibleName = "Status change remarks" };
 
-        public RepairDetailsForm(RepairService service, int id)
+        public RepairDetailsForm(UserSession user, RepairService service, int id)
         {
+            _user = user;
             _service = service;
             _id = id;
             Text = "Repair details";
-            Size = new Size(1080, 780);
+            Size = new Size(1040, 680);
 
             var printBtn = Theme.Button("Print intake slip", () => Run(() => RepairSlip.Preview(this, _job)), ButtonVariant.Primary);
             var header = Heading("Repair details", "Progress, intake information, and permanent audit history", printBtn);
@@ -202,8 +204,12 @@ namespace FixSteps.Forms.PartA
             var toolStrip = new ToolStrip { GripStyle = ToolStripGripStyle.Hidden, BackColor = Theme.Surface, Padding = new Padding(Theme.SpaceXL, 4, Theme.SpaceXL, 4) };
             toolStrip.Items.Add(new ToolStripButton("Refresh", null, (s, e) => Run(LoadDetails)));
             toolStrip.Items.Add(new ToolStripSeparator());
-            toolStrip.Items.Add(new ToolStripButton("Generate bill (Part B)", null, (s, e) =>
-                MessageBox.Show(this, "Billing is pending Part B implementation. This repair remains tracked here.", "Part B pending", MessageBoxButtons.OK, MessageBoxIcon.Information)));
+            toolStrip.Items.Add(new ToolStripButton("Generate bill", null, (s, e) => Run(() =>
+            {
+                using (var dlg = new FixSteps.Forms.PartB.SalesBillingForm(_user, _id))
+                    dlg.ShowDialog(this);
+                LoadDetails();
+            })));
 
             var statusBar = new FlowLayoutPanel
             {
@@ -223,7 +229,7 @@ namespace FixSteps.Forms.PartA
             var historyTab = new TabPage("Status History") { BackColor = Theme.Background, Padding = new Padding(Theme.SpaceMD) };
             historyTab.Controls.Add(Theme.Card(_history));
 
-            var partsTab = new TabPage("Parts & Billing (Part B)") { BackColor = Theme.Background, Padding = new Padding(Theme.SpaceMD) };
+            var partsTab = new TabPage("Parts & Billing") { BackColor = Theme.Background, Padding = new Padding(Theme.SpaceMD) };
             partsTab.Controls.Add(Theme.Card(_parts));
 
             tabs.TabPages.Add(overviewTab);
@@ -299,7 +305,7 @@ namespace FixSteps.Forms.PartA
 
             _parts.DataSource = _service.Parts(_id);
 
-            Notice.Text = "Status history is permanent. Notifications are recorded with each change. Parts & billing: Part B pending.";
+            Notice.Text = "Status history is permanent. Notifications are recorded with each change. Review parts and billing in the tab above.";
         }
 
         private static int ProgressForStatus(string status)

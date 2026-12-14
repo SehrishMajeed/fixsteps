@@ -7,6 +7,7 @@ using System.Linq;
 using System.Windows.Forms;
 using FixSteps.BLL;
 using FixSteps.Forms.PartA;
+using FixSteps.Forms.PartB;
 using FixSteps.Helpers;
 using FixSteps.Models;
 
@@ -101,7 +102,7 @@ namespace FixSteps.Forms.Shared
 
             var partBHeader = new Label
             {
-                Text = "PART B · PENDING",
+                Text = "OPERATIONS",
                 Width = 196,
                 Height = 36,
                 Padding = new Padding(8, 16, 0, 0),
@@ -110,16 +111,9 @@ namespace FixSteps.Forms.Shared
             };
             navList.Controls.Add(partBHeader);
 
-            foreach (var item in new[]
-            {
-                Tuple.Create("Inventory", NavIcon.Inventory),
-                Tuple.Create("Sales & billing", NavIcon.Billing),
-                Tuple.Create("Reports", NavIcon.Reports)
-            })
-            {
-                var title = item.Item1;
-                AddNav(navList, title, item.Item2, () => Pending(title), true);
-            }
+            _navItems[typeof(InventoryForm)] = AddNav(navList, "Inventory", NavIcon.Inventory, () => Open(() => new InventoryForm(_user)));
+            _navItems[typeof(SalesBillingForm)] = AddNav(navList, "Sales & billing", NavIcon.Billing, () => Open(() => new SalesBillingForm(_user)));
+            _navItems[typeof(ReportsForm)] = AddNav(navList, "Reports", NavIcon.Reports, () => Open(() => new ReportsForm(_user)));
 
             var userCard = new Panel
             {
@@ -225,13 +219,6 @@ namespace FixSteps.Forms.Shared
             return form;
         }
 
-        private void Pending(string module)
-        {
-            MessageBox.Show(this,
-                module + " is reserved for Part B (teammate module). Its shared SQL tables and IPartBModule contract are ready.",
-                "Part B handoff", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
         private async void RefreshNotifications()
         {
             if (!_notifications.Enabled && !Visible) return;
@@ -306,7 +293,16 @@ namespace FixSteps.Forms.Shared
                 DoubleBuffered = true;
                 BackColor = Theme.Surface;
                 AccessibleName = text;
+                AccessibleRole = AccessibleRole.PushButton;
+                TabStop = true;
                 Click += (s, e) => action();
+                KeyDown += (s, e) =>
+                {
+                    if (e.KeyCode != Keys.Enter && e.KeyCode != Keys.Space) return;
+                    action();
+                    e.Handled = true;
+                    e.SuppressKeyPress = true;
+                };
                 MouseEnter += (s, e) => { _hovered = true; Invalidate(); };
                 MouseLeave += (s, e) => { _hovered = false; Invalidate(); };
             }
@@ -362,6 +358,7 @@ namespace FixSteps.Forms.Shared
                     TextRenderer.DrawText(e.Graphics, badgeText, new Font("Segoe UI", 7.5f, FontStyle.Bold), badgeRect, Color.White,
                         TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
                 }
+                if (Focused) ControlPaint.DrawFocusRectangle(e.Graphics, new Rectangle(4, 3, Width - 8, Height - 6));
             }
 
             private static void DrawIcon(Graphics g, NavIcon icon, Rectangle r, Color color)
@@ -395,6 +392,26 @@ namespace FixSteps.Forms.Shared
                         g.DrawArc(pen, r.X + 3, r.Y + 2, 10, 10, 180, 180);
                         g.DrawLine(pen, r.X + 2, r.Y + 12, r.X + 14, r.Y + 12);
                         g.DrawLine(pen, r.X + 7, r.Y + 14, r.X + 9, r.Y + 14);
+                    }
+                    else if (icon == NavIcon.Inventory)
+                    {
+                        g.DrawRectangle(pen, r.X + 2, r.Y + 4, 12, 10);
+                        g.DrawLine(pen, r.X + 2, r.Y + 7, r.X + 14, r.Y + 7);
+                        g.DrawLine(pen, r.X + 6, r.Y + 10, r.X + 10, r.Y + 10);
+                    }
+                    else if (icon == NavIcon.Billing)
+                    {
+                        g.DrawRectangle(pen, r.X + 3, r.Y + 1, 10, 14);
+                        g.DrawLine(pen, r.X + 5, r.Y + 6, r.X + 11, r.Y + 6);
+                        g.DrawLine(pen, r.X + 5, r.Y + 9, r.X + 11, r.Y + 9);
+                        g.DrawLine(pen, r.X + 5, r.Y + 12, r.X + 9, r.Y + 12);
+                    }
+                    else if (icon == NavIcon.Reports)
+                    {
+                        g.DrawLine(pen, r.X + 2, r.Y + 14, r.X + 14, r.Y + 14);
+                        g.DrawRectangle(pen, r.X + 4, r.Y + 9, 2, 5);
+                        g.DrawRectangle(pen, r.X + 8, r.Y + 6, 2, 8);
+                        g.DrawRectangle(pen, r.X + 12, r.Y + 3, 2, 11);
                     }
                     else
                     {

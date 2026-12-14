@@ -95,12 +95,13 @@ namespace FixSteps.Forms.PartA
                     control.Dispose();
 
                 Action openRepairs = () => { if (MdiParent is MainMDIForm mdi) mdi.Open(() => new RepairTrackingForm(_user)); };
+                Action openInventory = () => { if (MdiParent is MainMDIForm mdi) mdi.Open(() => new FixSteps.Forms.PartB.InventoryForm(_user)); };
 
                 _cards.Controls.Add(new StatCard("Received today", row["ReceivedToday"].ToString(), "Today's intake", Theme.Primary, openRepairs), 0, 0);
                 _cards.Controls.Add(new StatCard("In repair", row["InRepair"].ToString(), "Active bench", Theme.Warning, openRepairs), 1, 0);
                 _cards.Controls.Add(new StatCard("Ready for pickup", row["ReadyForPickup"].ToString(), "Awaiting collection", Theme.Success, openRepairs), 2, 0);
                 _cards.Controls.Add(new StatCard("Delivered this month", row["DeliveredThisMonth"].ToString(), "Completed & billed", Theme.Success), 3, 0);
-                _cards.Controls.Add(new StatCard("Low-stock items", row["LowStock"].ToString(), "Part B pending", Theme.Secondary), 4, 0);
+                _cards.Controls.Add(new StatCard("Low-stock items", row["LowStock"].ToString(), "At or below reorder", Theme.Secondary, openInventory), 4, 0);
 
                 var repairs = _repairs.Search("", "", null, null);
                 var recent = repairs.AsEnumerable().Take(10).ToList();
@@ -119,7 +120,7 @@ namespace FixSteps.Forms.PartA
 
                 Notice.Text = repairs.Rows.Count == 0
                     ? "No repairs yet. Start with Customers → Devices → Repairs."
-                    : "Live SQL Server values · Inventory management and billing are pending Part B.";
+                    : "Live SQL Server values · Open a repair to review its progress or billing.";
             });
         }
     }

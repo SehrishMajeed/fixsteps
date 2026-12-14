@@ -85,5 +85,44 @@ internal static class IntegrationTests
         Program.Check((int)overview.Dashboard().Rows[0]["DeliveredThisMonth"]==1,"Dashboard matches persisted delivery");
         // Open new services/connections: no shared in-memory repository state.
         Program.Check(new RepairService(admin).Search(number,"Delivered",null,null).Rows.Count==1,"Persistence across new service and SQL connections");
+
+        // Part B: Inventory, Stock, Billing & IPartBModule integration
+        var inv=new InventoryService(admin);
+        var bill=new BillingService(admin);
+        var partB=new PartBModule(admin);
+        int catId=(int)inv.Categories().Rows[0]["CategoryID"];
+        int supId=(int)inv.Suppliers().Rows[0]["SupplierID"];
+        int prodId=inv.SaveProduct(0,"PART-B-001","OLED Screen Demo",catId,supId,2500m,4000m,5,3);
+        Program.Check(inv.Products("PART-B-001").Rows.Count==1,"Inventory product create/read");
+        inv.AdjustStock(prodId,3,"Restock",null,Guid.NewGuid());
+        Program.Check((int)inv.Products("PART-B-001").Rows[0]["QtyInStock"]==8,"Stock adjustment increases quantity");
+        Reject(()=>inv.AdjustStock(prodId,-100,"Bad deduction",null,Guid.NewGuid()),"Insufficient stock rejected");
+        int lowBefore=partB.GetLowStockCount();
+        inv.AdjustStock(prodId,-6,"Used",null,Guid.NewGuid());
+        Program.Check(partB.GetLowStockCount()>=lowBefore,"Low-stock alert count reflects reorder threshold");
+        Reject(()=>partB.UseInRepair(secondId,prodId,1,Guid.NewGuid()),"Cancelled repair cannot consume stock");
+        Reject(()=>bill.CreateRepairBill(secondId,500m,0m,500m,"Cash"),"Cancelled repair cannot be billed");
+        var thirdNumber=repairs.Create(job);
+        int billableJobId=(int)repairs.Search(thirdNumber,"",null,null).Rows[0]["JobID"];
+        foreach(var next in new[]{"Diagnosing","In Repair","Ready for Pickup"})
+        { var current=repairs.Get(billableJobId); repairs.ChangeStatus(billableJobId,next,"Billing test",(byte[])current["RowVersion"]); }
+        Guid opId=Guid.NewGuid();
+        Program.Check(partB.UseInRepair(billableJobId,prodId,1,opId),"UseInRepair deducts stock once");
+        Program.Check(!partB.UseInRepair(billableJobId,prodId,1,opId),"Duplicate operationId prevents double stock deduction");
+        int accSaleId=bill.CreateAccessorySale(customer.CustomerID,0m,4000m,"Cash",new[]{new FixSteps.DAL.SaleLineItem{ProductID=prodId,Name="OLED Screen Demo",Qty=1,UnitPrice=4000m}},Guid.NewGuid());
+        Program.Check((decimal)bill.GetSale(accSaleId)["Total"]==4000m,"Accessory sale computes accurate total");
+        Program.Check(bill.SaleItems(accSaleId).Rows.Count==1,"Accessory receipt lists sold product");
+        int repairBillId=bill.CreateRepairBill(billableJobId,500m,0m,500m,"Cash");
+        Program.Check(bill.SaleItems(repairBillId).Rows.Count==1 && (decimal)bill.SaleItems(repairBillId).Rows[0]["LineTotal"]==4000m,"Repair receipt lists consumed part and price");
+        Reject(()=>repairs.ChangeStatus(billableJobId,"Delivered","Still owing",(byte[])repairs.Get(billableJobId)["RowVersion"]),"Partially paid repair cannot be delivered");
+        Reject(()=>new BillingService(technician).SettleBalance(repairBillId),"Technician cannot collect balance");
+        Program.Check(new BillingService(counter).SettleBalance(repairBillId)==3500m,"Counter collects outstanding repair balance");
+        Program.Check((decimal)bill.GetSale(repairBillId)["AmountPaid"]==4000m,"Settlement persists on original receipt");
+        Reject(()=>bill.SettleBalance(repairBillId),"Duplicate balance settlement rejected");
+        var paidJob=repairs.Get(billableJobId);
+        repairs.ChangeStatus(billableJobId,"Delivered","Paid and collected",(byte[])paidJob["RowVersion"]);
+        Program.Check(repairs.Get(billableJobId)["Status"].ToString()=="Delivered","Settled repair can be delivered");
+        Program.Check(partB.GetTodaySalesTotal()>=4000m,"TodaySalesTotal reflects persisted sales");
+        Reject(()=>bill.CreateRepairBill(id,1000m,0m,1000m,"Cash"),"Duplicate repair bill rejected");
     }
 }
